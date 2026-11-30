@@ -45,7 +45,7 @@
         "matcher": "tldraw-offline",
         "hooks": [
           {
-            "command": "sh \"$HOME/skills/tldraw-offline/inject-server-context.sh\" SubagentStart",
+            "command": "node \"$HOME/skills/tldraw-offline/inject-server-context.mjs\" SubagentStart",
             "type": "command"
           }
         ]
