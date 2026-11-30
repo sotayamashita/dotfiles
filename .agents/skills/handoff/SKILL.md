@@ -1,0 +1,18 @@
+---
+name: handoff
+description: Create and update HANDOFF.md for session continuity.
+---
+
+When creating or updating HANDOFF.md:
+
+- Keep it under 60 lines and overwrite it each time.
+- Structure it with these sections:
+  - Goal: the verifiable definition of done
+  - Done: completed items with claim and evidence separated
+  - Tried and dropped: approaches that were attempted and rejected, with reasons
+  - Decisions: decisions made in this session
+  - Next: concrete next steps, including files and commands
+  - Don't touch: things that should not be changed, with reasons
+  - Open questions: items that need human input (or "None")
+- In the Done section, separate claim from evidence.
+- Delete HANDOFF.md after the task is complete.
