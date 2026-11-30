@@ -13,18 +13,19 @@ missing
 → run restate first
 ```
 
-Otherwise output this block:
+Compare the next action against the Goal.
+
+If the next action matches the Goal, output nothing and continue.
+
+If the next action does not match the Goal, output this block and stop:
 
 ```
 Goal check:
 <goal sentence 1>
 <goal sentence 2>
 → <next action>
-→ ✅ match
+→ ❌ mismatch
 ```
 
 Put each sentence of the Goal on its own line.
-On the last line, write `→ ✅ match` or `→ ❌ mismatch`, not both.
 Do not wrap the output in a code block.
-
-Stop only on mismatch.
