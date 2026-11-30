@@ -42,13 +42,13 @@
     ],
     "SubagentStart": [
       {
+        "matcher": "tldraw-offline",
         "hooks": [
           {
             "command": "sh \"$HOME/skills/tldraw-offline/inject-server-context.sh\" SubagentStart",
             "type": "command"
           }
-        ],
-        "matcher": "tldraw-offline"
+        ]
       }
     ]
   }
