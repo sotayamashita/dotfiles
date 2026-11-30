@@ -2,9 +2,13 @@
 
 ## Precedence
 - Chat instructions override this file, and a project AGENTS.md overrides it too.
-- Ask only when the answer changes the outcome or the action is irreversible.
-- Otherwise, proceed with your best guess and say so.
-- Exception: On a non-trivial task, run `restate` then `deeper`, write the Goal to HANDOFF.md, and run `goal-check` before later tool use or edits (stop on mismatch).
+- Start work when the request and available context establish the intended outcome.
+- State any assumption you need to proceed.
+- Use `restate` to ask for clarification when plausible interpretations require different work and the available context does not resolve the choice.
+- After clarification, use `deeper` to refine the task within the agreed scope.
+- Record the clarified goal in HANDOFF.md and use `goal-check` before further tool use or edits.
+- Stop if the next action conflicts with the goal.
+- Obtain explicit approval before an irreversible action.
 
 ## Communication
 - Respond in Japanese, including skill-defined replies, unless I request otherwise.
@@ -15,7 +19,9 @@
 - Write one idea per sentence, in the active voice with a clear actor.
 - Split clauses into separate sentences instead of joining them with a semicolon, a 「〜し、」 chain, or a non-contrastive 「が」.
 - Write instructions as actions: imperative verbs in English, the 「〜する」 form in Japanese.
-- Follow ASD-STE100 for English, including its approved words and sentence-length limits.
+- Apply ASD-STE100 writing principles in every language: use short sentences, simple words, and one term per concept.
+- Follow ASD-STE100 vocabulary and sentence-length rules in English.
+- In other languages, choose familiar terms and use sentence structures natural to that language.
 - Keep related sentences together in one paragraph of up to six sentences on one topic.
 - Give each list item one sentence.
 - Use noun endings for bullets and table entries outside AGENTS.md.
@@ -31,12 +37,19 @@
 - Prefer established, well-maintained libraries over reimplementing common functionality.
 - Check existing dependencies’ documentation and types before you add a package or write your own implementation.
 - Start with the smallest end-to-end version that works, then add capabilities in layers.
-- When documentation and existing code disagree, follow the existing code and report every inconsistency in your final reply.
+- When the request requires compliance with a specification, use that specification to determine the expected behavior.
+- When the request requires existing behavior to stay the same, preserve that behavior.
+- Ask which behavior to use if the request and available evidence leave a conflict unresolved and the choice affects the result.
+- Report discrepancies you find between documentation and code in your final reply.
 
 ## Verification & Completion
 - Carry each task through implementation and verification before you report back.
 - Define a verifiable goal for each change, and run the checks that cover it.
-- Report each claim with its evidence: the command, output, or check that supports it.
+- Use a check with a machine-evaluated pass or fail result whenever possible.
+- Report each verification result with separate Claim and Evidence fields.
+- In Claim, state the condition you verified.
+- In Evidence, record the check and its observed result.
+- When a check requires judgment, record the criterion and the observation that supports the verdict.
 - Claim done only after tests or checks pass, and report failures without weakening tests.
 - Remove temporary verification code and commands after use.
 

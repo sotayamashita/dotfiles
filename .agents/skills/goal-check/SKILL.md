@@ -1,6 +1,6 @@
 ---
 name: goal-check
-description: Compare the next action against the current Goal in HANDOFF.md. Use before tool use or file edits on non-trivial tasks.
+description: After recording a clarified goal in HANDOFF.md, check each planned tool use or file edit against that goal.
 ---
 
 Read the Goal from HANDOFF.md (under ## Goal).
