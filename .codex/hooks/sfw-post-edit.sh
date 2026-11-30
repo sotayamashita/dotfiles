@@ -249,31 +249,31 @@ check_changed_file() {
   local file_path="$1"
 
   case "$(basename "${file_path}")" in
-    package.json)
-      if package_json_dependency_changed "${file_path}"; then
-        check_dependency_manifest "${file_path}" "'sfw npm install' or 'sfw pnpm install'"
-      fi
-      ;;
-    pnpm-workspace.yaml)
-      if pnpm_workspace_dependency_changed "${file_path}"; then
-        check_dependency_manifest "${file_path}" "'sfw pnpm install'"
-      fi
-      ;;
-    Cargo.toml)
-      if cargo_dependency_changed "${file_path}"; then
-        check_dependency_manifest "${file_path}" "'sfw cargo build'"
-      fi
-      ;;
-    pyproject.toml)
-      if pyproject_dependency_changed "${file_path}"; then
-        check_dependency_manifest "${file_path}" "'sfw uv add <pkg>' or 'sfw uv sync'"
-      fi
-      ;;
-    requirements*.txt)
-      if requirements_dependency_changed "${file_path}"; then
-        check_dependency_manifest "${file_path}" "'sfw uv add <pkg>' or 'sfw uv sync'"
-      fi
-      ;;
+  package.json)
+    if package_json_dependency_changed "${file_path}"; then
+      check_dependency_manifest "${file_path}" "'sfw npm install' or 'sfw pnpm install'"
+    fi
+    ;;
+  pnpm-workspace.yaml)
+    if pnpm_workspace_dependency_changed "${file_path}"; then
+      check_dependency_manifest "${file_path}" "'sfw pnpm install'"
+    fi
+    ;;
+  Cargo.toml)
+    if cargo_dependency_changed "${file_path}"; then
+      check_dependency_manifest "${file_path}" "'sfw cargo build'"
+    fi
+    ;;
+  pyproject.toml)
+    if pyproject_dependency_changed "${file_path}"; then
+      check_dependency_manifest "${file_path}" "'sfw uv add <pkg>' or 'sfw uv sync'"
+    fi
+    ;;
+  requirements*.txt)
+    if requirements_dependency_changed "${file_path}"; then
+      check_dependency_manifest "${file_path}" "'sfw uv add <pkg>' or 'sfw uv sync'"
+    fi
+    ;;
   esac
 }
 
