@@ -28,8 +28,6 @@ brew "ripgrep"                  # grep   (https://github.com/BurntSushi/ripgrep)
 brew "fd"                       # find   (https://github.com/sharkdp/fd)
 brew "eza"                      # ls     (https://github.com/eza-community/eza?tab=readme-ov-file)
 brew "sd"                       # sed    (https://github.com/chmln/sd)
-brew "choose-rust"              # cut    (https://github.com/theryangeary/choose)
-brew "ouch"                     # tar, gzip, unzip (https://github.com/ouch-org/ouch)
 brew "procs"                    # ps     (https://github.com/dalance/procs)
 brew "diskus"                   # du     (https://github.com/sharkdp/diskus)
 brew "bottom"                   # top    (https://github.com/ClementTsang/bottom)
@@ -76,7 +74,6 @@ brew "sevenzip"                 # Archive tool
 # ------------------------------
 brew "ffmpeg"                   # Video/audio processing
 brew "imagemagick"              # Image processing
-brew "mermaid-cli"              # Mermaid diagram rendering
 brew "poppler"                  # PDF rendering
 brew "resvg"                    # SVG rendering
 
