@@ -16,9 +16,9 @@ readonly input
 tool_name="$(echo "${input}" | jq -r '.tool_name // empty')"
 readonly tool_name
 
-# Only check Edit, MultiEdit, and Write tools.
+# Only check Edit and Write tools.
 case "${tool_name}" in
-Edit | MultiEdit | Write) ;;
+Edit | Write) ;;
 *) exit 0 ;;
 esac
 
