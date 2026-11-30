@@ -4,7 +4,7 @@
       {
         "hooks": [
           {
-            "command": "\"$HOME/.codex/hooks/sfw-post-edit.sh\"",
+            "command": "bash \"$HOME/.codex/hooks/sfw-post-edit.sh\"",
             "statusMessage": "Checking dependency manifest edits",
             "type": "command"
           }
@@ -16,7 +16,7 @@
       {
         "hooks": [
           {
-            "command": "\"$HOME/.codex/hooks/sfw-gate.sh\"",
+            "command": "bash \"$HOME/.codex/hooks/sfw-gate.sh\"",
             "statusMessage": "Checking Bash command",
             "type": "command"
           },
