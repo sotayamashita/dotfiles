@@ -21,7 +21,7 @@
             "type": "command"
           },
           {
-            "command": "sh \"$HOME/.codex/hooks/git-safety.sh\"",
+            "command": "bash \"$HOME/.codex/hooks/git-safety.sh\"",
             "statusMessage": "Checking Git safety policy",
             "type": "command"
           }

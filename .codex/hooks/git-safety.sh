@@ -1,5 +1,5 @@
-#!/bin/sh
-set -eu
+#!/usr/bin/env bash
+set -euo pipefail
 
 # Reject literal --no-gpg-sign text and force-push command text.
 # Quoted examples, messages and filenames can also match these checks.
