@@ -89,6 +89,20 @@ prefix_rule(
 )
 
 prefix_rule(
+    pattern = ["git", "restore"],
+    decision = "forbidden",
+    justification = "Discarding changes with `git restore` is always forbidden.",
+    match = [
+        "git restore file.txt",
+        "git restore --staged file.txt",
+    ],
+    not_match = [
+        "git status",
+        "git diff file.txt",
+    ],
+)
+
+prefix_rule(
     pattern = ["git", "clean", ["-f", "-fd", "-df", "-fdx", "-xfd", "-ffd"]],
     decision = "forbidden",
     justification = "Deleting untracked files with `git clean -f` is always forbidden.",
