@@ -5,15 +5,15 @@ set -euo pipefail
 # Quoted examples, messages and filenames can also match these checks.
 # This does not inspect shell expansions or commands inside external scripts.
 command=$(jq -er '.tool_input.command | strings') || {
-    echo "Cannot read the command. Execution blocked." >&2
-    exit 2
+  echo "Cannot read the command. Execution blocked." >&2
+  exit 2
 }
 
 case "$command" in
-    *--no-gpg-sign*)
-        echo "Disabling commit signing is always forbidden." >&2
-        exit 2
-        ;;
+*--no-gpg-sign*)
+  echo "Disabling commit signing is always forbidden." >&2
+  exit 2
+  ;;
 esac
 
 # Split simple command chains and inspect literal words without executing them.
@@ -32,8 +32,8 @@ if printf '%s\n' "$command" | tr "\"'" '  ' | tr ';|&' '\n' | awk '
     }
     END { exit blocked ? 0 : 1 }
 '; then
-    echo "Force-push is always forbidden." >&2
-    exit 2
+  echo "Force-push is always forbidden." >&2
+  exit 2
 fi
 
 exit 0
