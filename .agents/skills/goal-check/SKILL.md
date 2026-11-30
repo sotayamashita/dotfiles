@@ -5,8 +5,10 @@ description: Compare the next action against the current Goal in HANDOFF.md. Use
 
 Read the Goal from HANDOFF.md (under ## Goal).
 
-Output exactly one line:
+If HANDOFF.md or the Goal section is missing, output:
+Goal check: missing → run restate first
+
+Otherwise output exactly one line:
 Goal check: <goal from HANDOFF> → <next action> → match/mismatch
 
-If mismatch, stop and wait for confirmation.
-If HANDOFF.md or Goal section is missing, say so and stop.
+Stop only on mismatch.
