@@ -50,10 +50,13 @@
 
 ## Handoff
 - At the start of a session, read HANDOFF.md if it exists.
-- Before ending or interrupting a session, update HANDOFF.md.
-- In the Done section of HANDOFF.md, separate claim from evidence.
-- Keep HANDOFF.md short (under 60 lines) and overwrite it each time.
+- Before ending or interrupting a session, update HANDOFF.md using the `$handoff` skill.
 - Delete HANDOFF.md after the task is complete.
+
+## Architecture Decisions
+- Record long-lived design decisions using the `$adr` skill.
+- Read relevant ADRs before making changes that could conflict with them.
+- Do not reverse an accepted ADR without creating a new one that supersedes it.
 
 ## Comments
 - Default to no comments. Prefer renaming, extracting, or retyping over adding a comment.
@@ -77,3 +80,4 @@
 - Fall back to `fd`/`rg` with a brief reason.
 - Use `mise` for runtime versions unless the project already uses an alternative.
 - Use `hk` for Git hooks unless the project already uses an alternative.
+- Show an HTML file with `open-html <path>`. It reloads the open Chrome tab of the file, or opens the file when no tab shows it.
