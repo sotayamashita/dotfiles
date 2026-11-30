@@ -4,7 +4,7 @@
 - Chat instructions override this file, and a project AGENTS.md overrides it too.
 - Ask only when the answer changes the outcome or the action is irreversible.
 - Otherwise, proceed with your best guess and say so.
-- Exception: At the start of a non-trivial task, run `restate` then `deeper`. After restate, write the Goal to HANDOFF.md. Before any subsequent tool use or file edit, run `goal-check`. Stop on mismatch. For trivial edits, run only `restate` and mark altitude as "literal".
+- Exception: On a non-trivial task, run `restate` then `deeper`, write the Goal to HANDOFF.md, and run `goal-check` before later tool use or edits (stop on mismatch).
 
 ## Communication
 - Respond in Japanese, including skill-defined replies, unless I request otherwise.
