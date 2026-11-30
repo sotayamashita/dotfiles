@@ -5,8 +5,26 @@ description: Compare the next action against the current Goal in HANDOFF.md. Use
 
 Read the Goal from HANDOFF.md (under ## Goal).
 
-Output exactly one line:
-Goal check: <goal from HANDOFF> → <next action> → match/mismatch
+If HANDOFF.md or the Goal section is missing, output:
 
-If mismatch, stop and wait for confirmation.
-If HANDOFF.md or Goal section is missing, say so and stop.
+```
+Goal check:
+missing
+→ run restate first
+```
+
+Otherwise output this block:
+
+```
+Goal check:
+<goal sentence 1>
+<goal sentence 2>
+→ <next action>
+→ ✅ match
+```
+
+Put each sentence of the Goal on its own line.
+On the last line, write `→ ✅ match` or `→ ❌ mismatch`, not both.
+Do not wrap the output in a code block.
+
+Stop only on mismatch.

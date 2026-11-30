@@ -11,5 +11,4 @@ Output format:
 - Uncertainties: (if any)
 
 Then stop and wait for confirmation before proceeding.
-
-After outputting, write the Goal into HANDOFF.md under ## Goal if the file exists or create it.
+After confirmation, write the Goal into HANDOFF.md under ## Goal.
