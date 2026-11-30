@@ -3,8 +3,6 @@
   "env": {
     "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
-    "CLAUDE_CODE_MAX_CONTEXT_TOKENS": "128000",
-    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "100000",
     "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "75"
   },
   "attribution": {
@@ -53,7 +51,7 @@
   "hooks": {
     "PostToolUse": [
       {
-        "matcher": "Edit|MultiEdit|Write",
+        "matcher": "Edit|Write",
         "hooks": [
           {
             "type": "command",
@@ -137,11 +135,6 @@
   "language": "Japanese",
   "alwaysThinkingEnabled": true,
   "effortLevel": "high",
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "effortLevel": "high"
-    }
-  },
   "autoCompactWindow": 100000,
   "tui": "fullscreen",
   "timeFormat": "24-hour",
