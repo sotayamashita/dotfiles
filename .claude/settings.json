@@ -55,7 +55,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/sfw-post-edit.sh"
+            "command": "bash \"$HOME/.claude/hooks/sfw-post-edit.sh\""
           }
         ]
       }
@@ -66,7 +66,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/sfw-gate.sh"
+            "command": "bash \"$HOME/.claude/hooks/sfw-gate.sh\""
           },
           {
             "type": "command",
@@ -101,7 +101,7 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "~/.claude/statusline.sh",
+    "command": "bash \"$HOME/.claude/statusline.sh\"",
     "padding": 0
   },
   "enabledPlugins": {
