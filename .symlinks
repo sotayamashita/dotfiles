@@ -19,7 +19,6 @@ dir:.agents/skills/*
 
 # Claude Code
 .claude/**
-!.claude/README.md
 !.claude/skills/**
 dir:.claude/skills/*
 
@@ -29,18 +28,12 @@ dir:.claude/skills/*
 .codex/hooks/*.sh
 .codex/rules/*.rules
 .codex/AGENTS.md
-!.codex/config.example.toml
 
 # Fish shell
 .config/fish/*.fish
-.config/fish/completions/*.fish
-.config/fish/functions/*.fish
 
 # Local commands
 .local/bin/*
-
-# Yazi
-.config/yazi/yazi.toml
 
 # herdr
 .config/herdr/config.toml
@@ -63,8 +56,6 @@ dir:.claude/skills/*
 .gitignore.global
 .gitattributes.global
 .git-hooks/*
-# Ignore it since it is only for this repository
-!.gitignore.local
 
 # Homebrew
 Brewfile
