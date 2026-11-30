@@ -35,8 +35,9 @@ live in `.agents/AGENTS.md` and are symlinked into Claude/Codex homes.
 
 ## Project Structure
 
-- Root contains dotfiles and config assets (.gitconfig, .Brewfile, .config/, .claude/, .codex/).
+- Root contains dotfiles and config assets (.gitconfig, Brewfile, .config/, .claude/, .codex/).
 - scripts/ holds automation, each with a test_*.py beside it: symlink.py manages symlinks from repo into $HOME via .symlinks; mcp.py and herdr.py re-create registrations that live in untracked machine state (Claude/Codex MCP config, Herdr's plugins.json, Herdr's per-agent herdr-agent-state.sh) rather than in symlinkable files, and herdr.py additionally rewrites the SessionStart hook Herdr appends to tracked agent configs back to its portable form.
+- scripts/find_broken_symlinks.py lists broken symlinks under a directory, and scripts/remove_broken_symlinks.py previews them or removes them with `--delete`.
 - .agents/ contains vendor-neutral global coding-agent defaults and local skills.
 - .claude/ and .codex/ contain tool-specific config that may symlink to .agents/.
 - Root `AGENTS.md` is project-specific and should not be symlinked into $HOME.
