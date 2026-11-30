@@ -39,9 +39,6 @@ dir:.claude/skills/*
 # Local commands
 .local/bin/*
 
-# Ghosty
-.config/ghostty/config
-
 # Yazi
 .config/yazi/yazi.toml
 
