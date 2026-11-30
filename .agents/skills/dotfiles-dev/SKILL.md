@@ -1,6 +1,6 @@
 ---
 name: dotfiles-dev
-description: Explains how to update this repository.
+description: Explains how to update this dotfiles repository. Use when editing .agents/AGENTS.md or other agent instructions in this repo.
 ---
 
 Updating .agents/AGENTS.md in this repo:

@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Create and update HANDOFF.md for session continuity.
+description: Create and update HANDOFF.md for session continuity. Use before ending or interrupting a session, or when the user asks for a handoff.
 ---
 
 When creating or updating HANDOFF.md:

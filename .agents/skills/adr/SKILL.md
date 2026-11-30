@@ -1,6 +1,6 @@
 ---
 name: adr
-description: Create and maintain Architecture Decision Records.
+description: Create and maintain Architecture Decision Records. Use when making or changing a long-lived design decision, or before changing code that an existing ADR covers.
 ---
 
 When recording a long-lived design decision:
