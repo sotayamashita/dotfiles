@@ -30,7 +30,8 @@ live in `.agents/AGENTS.md` and are symlinked into Claude/Codex homes.
 
 - Review `.symlinks` before changing which files are linked into `$HOME`.
 - Use `./scripts/symlink.py --dry-run` after editing `.symlinks` or linked paths.
-- Do not add machine-specific files to `.symlinks`; keep those in ignored local files such as `.gitconfig.user`.
+- Do not add machine-specific files to `.symlinks`.
+- Keep `!.gitconfig.user` in `.symlinks` so the `.gitconfig.*` glob skips the tracked `.gitconfig.user`.
 - Prefer repo-local config paths first, then let `scripts/symlink.py` place links under `$HOME`.
 
 ## Project Structure
@@ -57,5 +58,5 @@ live in `.agents/AGENTS.md` and are symlinked into Claude/Codex homes.
 ## Boundaries
 
 - Never modify .symlinks without reviewing what it links into $HOME.
-- Keep machine-specific values in .gitconfig.user, not in tracked files.
+- Keep the Git user identity in .gitconfig.user, not in .gitconfig.
 - Never add tool configs directly to $HOME; place them under .config/.
