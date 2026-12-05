@@ -64,7 +64,7 @@ For code changes only:
 - Delete HANDOFF.md after the task is complete.
 
 ## Architecture Decisions
-- Record long-lived design decisions using the `adr` skill.
+- Record long-lived architecuture design decisions using the `adr` skill.
 - Read relevant ADRs before making changes that could conflict with them.
 - Do not reverse an accepted ADR without creating a new one that supersedes it.
 
