@@ -18,13 +18,18 @@ main() {
 
   local reloaded=0
   if pgrep -xq "Google Chrome"; then
-    reloaded="$(osascript - "file://${path}" <<'APPLESCRIPT'
+    reloaded="$(osascript - "${path}" <<'APPLESCRIPT'
+use framework "Foundation"
+
 on run argv
-  set target to item 1 of argv
+  set fileURL to current application's NSURL's fileURLWithPath:(item 1 of argv)
+  set target to fileURL's absoluteString() as text
+  set queryPrefix to target & "?"
+  set fragmentPrefix to target & "#"
   set n to 0
   tell application "Google Chrome"
     repeat with w in windows
-      set matches to (tabs of w whose URL starts with target)
+      set matches to (tabs of w whose URL is target or URL starts with queryPrefix or URL starts with fragmentPrefix)
       repeat with t in matches
         reload t
       end repeat
