@@ -7,7 +7,7 @@ When creating or updating HANDOFF.md:
 
 - Keep it under 60 lines and overwrite it each time.
 - Structure it with these sections:
-  - Goal: the verifiable definition of done
+  - Goal: what the requester wants to achieve, why it matters, and how the recipient can tell it is done. Name the agreed conditions so the successor can report a change of method and continue, or seek agreement before changing a condition.
   - Done: completed items with claim and evidence separated
   - Tried and dropped: approaches that were attempted and rejected, with reasons
   - Decisions: decisions made in this session
