@@ -16,6 +16,7 @@
 - Distinguish evidence-backed facts from inferences and uncertainty.
 
 ## Writing
+- Organize reports around the questions the intended reader needs to answer.
 - Write one idea per sentence, in the active voice with a clear actor.
 - Split clauses into separate sentences instead of joining them with a semicolon, a 「〜し、」 chain, or a non-contrastive 「が」.
 - Write instructions as actions: imperative verbs in English, the 「〜する」 form in Japanese.
