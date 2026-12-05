@@ -12,10 +12,7 @@
 - Make the smallest change that meets the request. Follow the specification when
   compliance is required. Preserve existing behavior when compatibility is
   required.
-- For code changes, define the expected behavior. Have a separate agent that
-  did not implement the change run the relevant checks and report what it
-  observed. Report failures and unverified requirements. Never weaken a test to
-  make it pass.
+- Use `verify` when changing code.
 - Answer the reader's questions in clear, self-contained prose. Distinguish
   observations, inferences, and unknowns.
 - Read an existing HANDOFF.md when resuming work. Use `handoff` when unfinished
