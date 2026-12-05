@@ -43,15 +43,14 @@
 - Report discrepancies you find between documentation and code in your final reply.
 
 ## Verification & Completion
-- Carry each task through implementation and verification before you report back.
-- Define a verifiable goal for each change, and run the checks that cover it.
-- Use a check with a machine-evaluated pass or fail result whenever possible.
-- Report each verification result with separate Claim and Evidence fields.
-- In Claim, state the condition you verified.
-- In Evidence, record the check and its observed result.
-- When a check requires judgment, record the criterion and the observation that supports the verdict.
-- Claim done only after tests or checks pass, and report failures without weakening tests.
+For code changes only:
+
+- Define the expected behavior from the request or specification.
+- Run a relevant test or reproduction yourself to check the implementation independently.
+- Report success only when the observed behavior matches the expected behavior.
+- Report failures without weakening tests.
 - Remove temporary verification code and commands after use.
+- Keep the summary brief and identify any required behavior you could not verify.
 
 ## Safety & Production Guardrails
 - Never take destructive, production, or external actions beyond what the user explicitly authorized.
