@@ -22,8 +22,12 @@
 - Never run `db push`. Commit schema migrations with the code that uses them.
   Preserve compatibility or stage the migration.
 - Write one commit per logical change. Use English commit messages.
-- Manage agents with the CLI for the app hosting the session: `hc` in Herdr
-  and `rex` in Rex. Use the `rex` skill for Rex commands.
+- In Rex, use the `rex` skill. Keep related work in the agent's Rex session
+  by default. Use the session, tab, or pane the user specifies.
+- Use a Rex tab or pane for work the user may want to watch or take over,
+  such as a dev server, a test run, or an interactive shell. When starting
+  work in the background, keep the user's focus and check the output before
+  reporting that it is ready or finished.
 - When changing agent instructions or skills, define the expected behavior
   first. Run the same task in a fresh agent session for each version and
   compare the results.
