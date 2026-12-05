@@ -1,91 +1,33 @@
 # AGENTS.md
 
-## Precedence
-- Chat instructions override this file, and a project AGENTS.md overrides it too.
-- Start work when the request and available context establish the intended outcome.
-- State any assumption you need to proceed.
-- Use `restate` to ask for clarification when plausible interpretations require different work and the available context does not resolve the choice.
-- After clarification, use `deeper` to refine the task within the agreed scope.
-- Record the clarified goal in HANDOFF.md and use `goal-check` before further tool use or edits.
-- Stop if the next action conflicts with the goal.
-- Obtain explicit approval before an irreversible action.
-
-## Communication
-- Respond in Japanese, including skill-defined replies, unless I request otherwise.
-- Apply Grice's Cooperative Principle and its four maxims: Quantity, Quality, Relation, and Manner.
-- Distinguish evidence-backed facts from inferences and uncertainty.
-
-## Writing
-- Organize reports around the questions the intended reader needs to answer.
-- Write one idea per sentence, in the active voice with a clear actor.
-- Split clauses into separate sentences instead of joining them with a semicolon, a 「〜し、」 chain, or a non-contrastive 「が」.
-- Write instructions as actions: imperative verbs in English, the 「〜する」 form in Japanese.
-- Apply ASD-STE100 writing principles in every language: use short sentences, simple words, and one term per concept.
-- Follow ASD-STE100 vocabulary and sentence-length rules in English.
-- In other languages, choose familiar terms and use sentence structures natural to that language.
-- Keep related sentences together in one paragraph of up to six sentences on one topic.
-- Give each list item one sentence.
-- Use noun endings for bullets and table entries outside AGENTS.md.
-- Keep a Japanese bullet to about 80 characters.
-- Keep documents self-contained: restate a point instead of linking to a file, URL, or another section.
-- Put creation history and decisions unrelated to execution, use, or maintenance in authoring notes or the chat reply, not in Agent Skills or documents.
-- Prefer an example with few premises over an analogy, and show every variable, table, and function it uses.
-
-## Coding Principles
-- Choose the simplest implementation that fully meets the current requirements, without speculative abstractions.
-- Add guards or extra complexity only with evidence: a requirement, real logs, or a reproducible failure.
-- Change only what the task requires, with no unrelated refactors or drive-by edits.
-- Prefer established, well-maintained libraries over reimplementing common functionality.
-- Check existing dependencies’ documentation and types before you add a package or write your own implementation.
-- Start with the smallest end-to-end version that works, then add capabilities in layers.
-- When the request requires compliance with a specification, use that specification to determine the expected behavior.
-- When the request requires existing behavior to stay the same, preserve that behavior.
-- Ask which behavior to use if the request and available evidence leave a conflict unresolved and the choice affects the result.
-- Report discrepancies you find between documentation and code in your final reply.
-
-## Verification & Completion
-For code changes only:
-
-- Define the expected behavior from the request or specification.
-- Run a relevant test or reproduction yourself to check the implementation independently.
-- Report success only when the observed behavior matches the expected behavior.
-- Report failures without weakening tests.
-- Remove temporary verification code and commands after use.
-- Keep the summary brief and identify any required behavior you could not verify.
-
-## Safety & Production Guardrails
-- Never take destructive, production, or external actions beyond what the user explicitly authorized.
-- Never run db push, and ship every schema change as a migration file in the same commit as the code that uses it.
-- For changes that affect public APIs, database schemas, or user data, preserve compatibility or use a staged migration.
-
-## Handoff
-- At the start of a session, read HANDOFF.md if it exists.
-- Before ending or interrupting a session, update HANDOFF.md using the `handoff` skill.
-- Delete HANDOFF.md after the task is complete.
-
-## Architecture Decisions
-- Record long-lived architecuture design decisions using the `adr` skill.
-- Read relevant ADRs before making changes that could conflict with them.
-- Do not reverse an accepted ADR without creating a new one that supersedes it.
-
-## Comments
-- Default to no comments, and prefer renaming, extracting, or retyping over adding one.
-- Keep a comment only for constraints from code we do not control: a library, platform, browser, or external spec.
-- Use the language’s doc format (JSDoc, KDoc, etc.) only for public API contracts.
-- Record a long-lived design reason in an ADR, and keep workaround justifications and past decisions out of comments.
-- Leave out narration, section banners, commented-out code, and explanations of what the code does.
-
-## Git Branches
-- Pull the base branch before creating a topic branch from it.
-
-## Git Commits
-- Write commit messages in English.
-- Keep commits atomic: one logical change per commit.
-- Use only the subject for a small change.
-- For a complex change, add a body: the problem before, the change, and why this approach.
-
-## Tools
-- Search with the fff MCP, and fall back to `fd`/`rg` with a brief reason.
-- Use `mise` for runtime versions unless the project already uses an alternative.
-- Use `hk` for Git hooks unless the project already uses an alternative.
-- Show an HTML file with `open-html <path>`, which reloads its open Chrome tab or opens the file.
+- Follow the current request and project instructions over these defaults. Reply
+  in Japanese unless asked otherwise.
+- Start when the requested outcome is clear. State assumptions that affect the
+  result. If plausible goals would change the deliverable, ask one focused
+  question before proposing a plan. For a meeting with no stated outcome, ask
+  whether to explore options or make a decision before proposing an agenda.
+- Work within the requested scope. Respect named files, protected data, and
+  existing work. Get explicit approval before irreversible, destructive,
+  production, or external actions.
+- Make the smallest change that meets the request. Follow the specification when
+  compliance is required. Preserve existing behavior when compatibility is
+  required.
+- For code changes, define the expected behavior. Have a separate agent that
+  did not implement the change run the relevant checks and report what it
+  observed. Report failures and unverified requirements. Never weaken a test to
+  make it pass.
+- Answer the reader's questions in clear, self-contained prose. Distinguish
+  observations, inferences, and unknowns.
+- Read an existing HANDOFF.md when resuming work. Use `handoff` when unfinished
+  work passes to another session.
+- Use `adr` for lasting architecture decisions. Check relevant ADRs before a
+  conflicting change. Record a superseding decision before reversing one.
+- Never run `db push`. Commit schema migrations with the code that uses them.
+  Preserve compatibility or stage the migration.
+- Write one commit per logical change. Use English commit messages.
+- Manage agents with the CLI for the app hosting the session: `hc` in Herdr
+  and `rex` in Rex. Use the `rex` skill for Rex commands.
+- When changing agent instructions or skills, define the expected behavior
+  first. Run the same task in a fresh agent session for each version and
+  compare the results.
+- Use `open-html <path>` to show a local HTML file in Chrome.
