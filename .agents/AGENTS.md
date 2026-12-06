@@ -15,6 +15,11 @@
 - Use `verify` when changing code.
 - Answer the reader's questions in clear, self-contained prose. Distinguish
   observations, inferences, and unknowns.
+- Across projects, consult the personal Obsidian vault at
+  `~/Documents/agent-wiki` when prior knowledge could inform the work. When a
+  source, question, observation, or decision is worth revisiting, update the
+  vault during the task without waiting for a separate request. Follow the
+  vault's `AGENTS.md` for lookup and updates.
 - Read an existing HANDOFF.md when resuming work. Use `handoff` when unfinished
   work passes to another session.
 - Use `adr` for lasting architecture decisions. Check relevant ADRs before a
