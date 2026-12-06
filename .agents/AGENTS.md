@@ -28,6 +28,13 @@
   such as a dev server, a test run, or an interactive shell. When starting
   work in the background, keep the user's focus and check the output before
   reporting that it is ready or finished.
+- For one-off Rex checks, use `--wait` when you need the exit status. Use
+  `--keep-open` only when someone needs the output after the command exits.
+  Close temporary panes you created once their output is no longer needed.
+- Before reporting completion, inspect any separate Rex session you created
+  for the task by its full ID. End it if only your finished work and its
+  initial shell remain. Preserve the session running the agent, shared
+  sessions, and work the user wants to keep or take over.
 - When changing agent instructions or skills, define the expected behavior
   first. Run the same task in a fresh agent session for each version and
   compare the results.
