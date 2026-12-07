@@ -120,6 +120,7 @@
     "rust-analyzer-lsp@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
     "context-mode@context-mode": true,
+    "skill-creator@anthropic-plugin-directory": true,
     "obsidian@obsidian-skills": true
   },
   "extraKnownMarketplaces": {
