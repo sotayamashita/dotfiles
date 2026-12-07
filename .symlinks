@@ -35,6 +35,9 @@ dir:.claude/skills/*
 # Local commands
 .local/bin/*
 
+# Rex
+.config/rex/apply-macos.sh
+
 # herdr
 .config/herdr/config.toml
 .config/herdr-app/layouts/board.json
