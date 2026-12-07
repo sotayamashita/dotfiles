@@ -126,15 +126,6 @@
       "installedAt": "2026-09-13T13:18:56.124Z",
       "updatedAt": "2026-09-15T04:33:50.973Z"
     },
-    "defuddle": {
-      "source": "kepano/obsidian-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/kepano/obsidian-skills.git",
-      "skillPath": "skills/defuddle/SKILL.md",
-      "skillFolderHash": "db0b775af7e7d603f59fa2b67bdef615baf1a48f",
-      "installedAt": "2026-09-07T01:34:24.277Z",
-      "updatedAt": "2026-09-15T04:33:33.099Z"
-    },
     "emil-design-eng": {
       "source": "emilkowalski/skills",
       "sourceType": "github",
@@ -184,15 +175,6 @@
       "installedAt": "2026-09-07T01:33:18.236Z",
       "updatedAt": "2026-11-25T04:11:19.093Z"
     },
-    "json-canvas": {
-      "source": "kepano/obsidian-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/kepano/obsidian-skills.git",
-      "skillPath": "skills/json-canvas/SKILL.md",
-      "skillFolderHash": "9df7971db7ffebf96f2a207840b9f4765aa11b04",
-      "installedAt": "2026-09-07T01:34:24.280Z",
-      "updatedAt": "2026-09-15T04:33:33.102Z"
-    },
     "just": {
       "source": "casey/just",
       "sourceType": "github",
@@ -210,33 +192,6 @@
       "skillFolderHash": "9bd508d217b14d82adb63f2ec05b955c551c24cc",
       "installedAt": "2026-09-13T13:18:56.122Z",
       "updatedAt": "2026-09-15T04:33:50.975Z"
-    },
-    "obsidian-bases": {
-      "source": "kepano/obsidian-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/kepano/obsidian-skills.git",
-      "skillPath": "skills/obsidian-bases/SKILL.md",
-      "skillFolderHash": "f3330f27de4d7907ead57d0f48672f4d3280bb77",
-      "installedAt": "2026-09-07T01:34:24.280Z",
-      "updatedAt": "2026-09-15T04:33:33.103Z"
-    },
-    "obsidian-cli": {
-      "source": "kepano/obsidian-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/kepano/obsidian-skills.git",
-      "skillPath": "skills/obsidian-cli/SKILL.md",
-      "skillFolderHash": "96254a554e480359de7b685571876f2e7f9ba57d",
-      "installedAt": "2026-09-07T01:34:24.280Z",
-      "updatedAt": "2026-09-15T04:33:33.104Z"
-    },
-    "obsidian-markdown": {
-      "source": "kepano/obsidian-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/kepano/obsidian-skills.git",
-      "skillPath": "skills/obsidian-markdown/SKILL.md",
-      "skillFolderHash": "4723197c6dc59abc29819da87863b1ac20b96095",
-      "installedAt": "2026-09-07T01:34:24.281Z",
-      "updatedAt": "2026-09-15T04:33:33.105Z"
     },
     "ponytail": {
       "source": "DietrichGebert/ponytail",
