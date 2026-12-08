@@ -120,7 +120,8 @@
     "typescript-lsp@claude-plugins-official": true,
     "context-mode@context-mode": true,
     "skill-creator@anthropic-plugin-directory": true,
-    "obsidian@obsidian-skills": true
+    "obsidian@obsidian-skills": true,
+    "ponytail@ponytail": true
   },
   "extraKnownMarketplaces": {
     "openai-codex": {
@@ -146,11 +147,25 @@
         "source": "github",
         "repo": "obsidianmd/obsidian-skills"
       }
+    },
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
     }
   },
   "language": "Japanese",
   "alwaysThinkingEnabled": true,
   "effortLevel": "high",
+  "pluginConfigs": {
+    "ponytail@ponytail": {
+      "options": {
+        "ledger": true,
+        "sendNames": true
+      }
+    }
+  },
   "tui": "fullscreen",
   "timeFormat": "24-hour",
   "skipDangerousModePermissionPrompt": true,
