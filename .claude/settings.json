@@ -117,12 +117,12 @@
     "frontend-design@claude-plugins-official": true,
     "gopls-lsp@claude-plugins-official": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
-    "typescript-lsp@claude-plugins-official": true,
     "context-mode@context-mode": true,
     "skill-creator@anthropic-plugin-directory": true,
     "obsidian@obsidian-skills": true,
     "ponytail@ponytail": true,
-    "modern-web-guidance@googlechrome": true
+    "modern-web-guidance@googlechrome": true,
+    "typescript-native-lsp@anthropic-plugin-directory": true
   },
   "extraKnownMarketplaces": {
     "openai-codex": {
