@@ -158,6 +158,11 @@
   "language": "Japanese",
   "alwaysThinkingEnabled": true,
   "effortLevel": "high",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    }
+  },
   "pluginConfigs": {
     "ponytail@ponytail": {
       "options": {
