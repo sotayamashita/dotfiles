@@ -121,7 +121,8 @@
     "context-mode@context-mode": true,
     "skill-creator@anthropic-plugin-directory": true,
     "obsidian@obsidian-skills": true,
-    "ponytail@ponytail": true
+    "ponytail@ponytail": true,
+    "modern-web-guidance@googlechrome": true
   },
   "extraKnownMarketplaces": {
     "openai-codex": {
@@ -152,6 +153,12 @@
       "source": {
         "source": "github",
         "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "googlechrome": {
+      "source": {
+        "source": "github",
+        "repo": "GoogleChrome/modern-web-guidance"
       }
     }
   },
