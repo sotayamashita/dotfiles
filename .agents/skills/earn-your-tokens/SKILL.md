@@ -5,7 +5,6 @@ description: Audit a repository's agent instructions, mechanize enforceable clai
 
 # Earn your tokens
 
-```text
 Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window.
 
 1. Inventory: list every doc, rule, and skill file, its byte size, and classify each claim into:
@@ -26,7 +25,6 @@ Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor
    - Grade blinded diffs + built artifacts only (strip branch names, SHAs, and notes) using a separate judge model + automated probe tests.
 
 4. Report the scorecard, which docs/skills were never opened, where extra text hurt or helped, and delete everything that fails the pre-registered prune rule. Turn any recurring failure modes into tests or lints, not new prose.
-```
 
 ## Execution and deliverables
 
