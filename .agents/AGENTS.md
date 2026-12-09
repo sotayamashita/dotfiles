@@ -19,8 +19,10 @@
 - When a proposed workflow must decide whether something is acceptable, work
   through a borderline example. Specify the evidence to keep, how a resolved
   case changes the criterion, and how to try it on a different case. Ask the
-  user only about the remaining distinction; reuse their reason within the
-  conditions they gave.
+  user only about the remaining distinction.
+- When the user explains a choice that may recur, add their reason and its
+  limits to the project’s usual notes in that turn, even if other questions
+  remain open. Read the entry before deciding whether it fits a new case.
 - Use `verify` when changing code.
 - Answer the reader's questions in clear, self-contained prose. Distinguish
   observations, inferences, and unknowns.
