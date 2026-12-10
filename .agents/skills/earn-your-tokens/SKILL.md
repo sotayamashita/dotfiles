@@ -12,7 +12,7 @@ Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor
    - Mechanically enforceable (convert into a linter, compiler check, typed API, or test, then delete the prose)
    - Irreducible judgment call (candidate to keep, only if concise)
 
-2. Prune and enforce: move enforceable rules into CI/lints/tests first, delete the dead prose, and shrink root instructions to only what automated checks cannot catch.
+2. Prune and enforce: move enforceable rules into CI/lints/tests first, delete the prose once its replacement works, and shrink root instructions to only what automated checks cannot catch.
 
 3. Run a blinded ablation eval before keeping any remaining instructions/skills:
    - Pick 1 to 2 representative real tasks from this repo with an objective rubric and stress tests.
@@ -24,7 +24,7 @@ Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor
    - Audit transcripts for leaks (verify which files were actually opened vs just sitting in the system prompt).
    - Grade blinded diffs + built artifacts only (strip branch names, SHAs, and notes) using a separate judge model + automated probe tests.
 
-4. Report the scorecard, which docs/skills were never opened, where extra text hurt or helped, and delete everything that fails the pre-registered prune rule. Turn any recurring failure modes into tests or lints, not new prose.
+4. Report the scorecard, which docs/skills were never opened, where extra text hurt or helped, and apply the pre-registered prune rule within the authorized edit scope. Turn any recurring failure modes into tests or lints, not new prose.
 
 ## Execution and deliverables
 
