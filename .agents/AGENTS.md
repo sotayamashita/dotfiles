@@ -52,6 +52,9 @@
   source, question, observation, or decision is worth revisiting, update the
   vault during the task without waiting for a separate request. Follow the
   vault's `AGENTS.md` for lookup and updates.
+- When helping the user prioritize, plan, or review their own research and
+  development activities, consult `~/Documents/agent-wiki/OPERATING.md`.
+  Apply its principles without overriding the current request.
 - Read an existing HANDOFF.md when resuming work. Use `handoff` when unfinished
   work passes to another session.
 - Use `adr` for lasting architecture decisions. Check relevant ADRs before a
