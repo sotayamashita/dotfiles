@@ -17,7 +17,8 @@ Compare the next action against the Goal.
 
 If the next action matches the Goal, output nothing and continue.
 
-If the next action does not match the Goal, output this block and stop:
+If the next action does not match the Goal, skip it and try an in-scope alternative.
+If none exists, finish independent work and output this block:
 
 ```
 Goal check:
