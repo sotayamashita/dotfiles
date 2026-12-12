@@ -47,6 +47,9 @@
 - Use `verify` when changing code.
 - Answer the reader's questions in clear, self-contained prose. Distinguish
   observations, inferences, and unknowns.
+- When writing for others, select information for the intended audience
+  and purpose. Omit internal deliberations and background the reader
+  does not need.
 - Across projects, consult the personal Obsidian vault at
   `~/Documents/agent-wiki` when prior knowledge could inform the work. When a
   source, question, observation, or decision is worth revisiting, update the
