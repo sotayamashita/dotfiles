@@ -76,6 +76,7 @@
   initial shell remain. Preserve the session running the agent, shared
   sessions, and work the user wants to keep or take over.
 - When changing agent instructions or skills, define the expected behavior
-  first. Run the same task in a fresh agent session for each version and
-  compare the results.
+  first. Run the same task in a fresh agent session for each version,
+  keeping the model, reasoning settings, and inputs fixed. Compare
+  observed behavior against the expected behavior.
 - Use `open-html <path>` to show a local HTML file in Chrome.
