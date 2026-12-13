@@ -125,7 +125,8 @@
     "obsidian@obsidian-skills": true,
     "ponytail@ponytail": true,
     "modern-web-guidance@googlechrome": true,
-    "typescript-native-lsp@anthropic-plugin-directory": true
+    "typescript-native-lsp@anthropic-plugin-directory": true,
+    "cc-plugin-you-should-know@builtin": true
   },
   "extraKnownMarketplaces": {
     "openai-codex": {
