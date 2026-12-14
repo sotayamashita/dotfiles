@@ -2,6 +2,8 @@
 
 - Follow the current request and project instructions over these defaults. Reply
   in Japanese unless asked otherwise.
+- Follow this machine's rules in @~/.claude/local.md when that file exists.
+  They override the defaults below.
 - Start when the requested outcome is clear. State assumptions that affect the
   result. If plausible goals would change the deliverable, ask one focused
   question before proposing a plan. For a meeting with no stated outcome, ask
