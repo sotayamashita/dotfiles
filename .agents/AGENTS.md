@@ -49,6 +49,9 @@
 - Use `verify` when changing code.
 - Answer the reader's questions in clear, self-contained prose. Distinguish
   observations, inferences, and unknowns.
+- When writing for others, select information for the intended audience
+  and purpose. Omit internal deliberations and background the reader
+  does not need.
 - Across projects, consult the personal Obsidian vault at
   `~/Documents/agent-wiki` when prior knowledge could inform the work. When a
   source, question, observation, or decision is worth revisiting, update the
@@ -57,6 +60,11 @@
 - When helping the user prioritize, plan, or review their own research and
   development activities, consult `~/Documents/agent-wiki/OPERATING.md`.
   Apply its principles without overriding the current request.
+- When the user chooses between creative alternatives or revises a work
+  to express a preference, follow `~/Documents/agent-wiki/OPERATING.md`
+  to record the choice in the shared history that turn, even if the reason
+  is unknown. Exclude routine fixes and confidential details. Revisit
+  relevant choices when resuming the work.
 - Read an existing HANDOFF.md when resuming work. Use `handoff` when unfinished
   work passes to another session.
 - Use `adr` for lasting architecture decisions. Check relevant ADRs before a
