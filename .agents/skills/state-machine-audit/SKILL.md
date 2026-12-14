@@ -73,14 +73,34 @@ For each modelled bug or spec gap, put the smallest proposed fix behind its own 
 
 ## Report
 
-Write `report.md` so a reader can review the assumptions, judge where the model matches the implementation and rerun the evidence.
+Write `report.md` in the following order.
 
-1. Identify the target, commit SHA and relevant uncommitted differences.
-2. Tabulate each machine, explicit or implicit, carrier `file:line`, state and write-site counts, selection rationale and verification method.
-3. Include or link the transition and correspondence tables, abstractions, assumptions, bounds, test replays, action coverage, reachability and mutation results. Give each property in plain language with its result, states explored and any violation trace or reason it remains **unchecked**.
-4. Give a triage table with class, S, O, D, evidence (reproduced or traced), prior (a nearby commit fixing the same class, or none) and next action (fix, decide with the responsible role, or add a test). Sort by descending S, then O, then presence of a prior, then D. Keep the scores separate. Label D=5 **silent**. O and D are estimates from reading the code.
-5. Detail each finding in triage order with its class, `file:line` path, reproducing test or **traced, not reproduced** label, smallest change and applicable fix results.
-6. List coverage limits, including unmodelled machines, suspected carriers, accepted mismatches and separately modelled machines that share carriers or events. Give commands to rerun TLC and each reproducing test, with expected outcomes.
+### Recommended actions
+
+Open with the highest-priority action, who should take it and why it comes first. Describe the trigger and strength of the evidence in plain language. Distinguish observed harm from possible consequences. Flag any unknown that could change the recommendation and how to resolve it. If there are no actionable findings, say so and state the limits of that conclusion.
+
+Follow with a triage table linking each action to its finding. Include the responsible role, concrete next action, class, S, O, D, evidence (reproduced or traced) and prior (a nearby commit fixing the same class, or none). Sort by descending S, then O, then presence of a prior, then D. Keep the scores separate. Label D=5 **silent**. O and D are estimates from reading the code.
+
+### Findings in triage order
+
+For each finding, give the class, `file:line` path, supporting evidence, smallest proposed change and applicable fix results. For bugs and spec gaps, include the reproducing test or **traced, not reproduced** label. State what observable result would close each finding and what could change the decision.
+
+- **Bug** — Give the starting state, steps to reproduce, actual and expected outcomes, where to fix it and how to verify the fix.
+- **Spec gap** — Pose the question the responsible role must decide. Compare feasible options and their consequences. Recommend one with reasons, flag any assumption it depends on and describe how to test the chosen rule.
+- **Missing test** — Specify the test's initial state, event sequence and assertions.
+- **Redundant guard** — Identify the check that still protects every path, the evidence for safe removal and the properties and tests to rerun afterwards.
+
+### Supporting evidence
+
+Identify the target, commit SHA and relevant uncommitted differences. Tabulate each machine, explicit or implicit, carrier `file:line`, state and write-site counts, selection rationale and verification method.
+
+Include or link the transition and correspondence tables, abstractions, assumptions, bounds, test replays, action coverage, reachability and mutation results. Give each property in plain language with its result, states explored and any violation trace or reason it remains **unchecked**.
+
+List coverage limits, including unmodelled machines, suspected carriers, accepted mismatches and separately modelled machines that share carriers or events. Give commands to rerun TLC and each reproducing test, with expected outcomes.
+
+### Completion check
+
+Read the report on its own. Can the recipient tell what to do first and why, who should change what or decide which question, and how to confirm success? Fill any gaps from the audit evidence. Where evidence runs out, give the specific check needed to proceed.
 
 ### Triage scores
 
