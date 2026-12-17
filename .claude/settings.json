@@ -181,5 +181,6 @@
   "skipDangerousModePermissionPrompt": true,
   "skipWorkflowUsageWarning": true,
   "theme": "auto",
-  "teammateMode": "tmux"
+  "teammateMode": "tmux",
+  "spinnerTipsEnabled": false
 }
