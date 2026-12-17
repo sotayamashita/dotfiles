@@ -33,6 +33,8 @@ brew "hunk"
 # ------------------------------
 # Code Search, Linting & Formatting
 # ------------------------------
+brew "ripgrep"                  # grep   (https://github.com/BurntSushi/ripgrep)
+brew "fd"                       # find   (https://github.com/sharkdp/fd)
 brew "ast-grep"                 # AST    (https://github.com/ast-grep/ast-grep)
 brew "shellcheck"               # Shell  (https://github.com/koalaman/shellcheck)
 brew "shfmt"                    # Shell  (https://github.com/mvdan/sh)
