@@ -14,84 +14,10 @@ function has_command
     type -q $argv[1]
 end
 
-# GNU coreutils; later aliases take precedence over these defaults.
-# https://www.gnu.org/software/coreutils/
-if has_command brew
-    set -l coreutils_prefix (command brew --prefix coreutils)
-    for tool in $coreutils_prefix/libexec/gnubin/*
-        set -l name (path basename "$tool")
-        # Fish reserves these names and does not allow alias functions for them.
-        if contains -- $name '[' test
-            continue
-        end
-        if test -x "$coreutils_prefix/bin/g$name"
-            alias $name (string escape -- "$coreutils_prefix/bin/g$name")
-        end
-    end
-end
-
-# grep -> ripgrep
-# https://github.com/BurntSushi/ripgrep
-if has_command rg
-    alias grep="rg"
-end
-
-# du -> diskus
-# https://github.com/sharkdp/diskus
-if has_command diskus
-    alias du="diskus"
-end
-
-# find -> fd
-# https://github.com/sharkdp/fd
-if has_command fd
-    alias find="fd"
-end
-
-# sed -> sd
-# https://github.com/chmln/sd
-if has_command sd
-    alias sed="sd"
-end
-
-# ls, ll, tree -> eza
-# https://github.com/eza-community/eza
-if has_command eza
-    alias ls="eza -al -hg --icons --color=always --group-directories-first"
-    alias ll="eza -l -hg --icons --color=always --group-directories-first"
-    alias tree="eza --tree --icons --color=always"
-end
-
-# cat, less -> bat
-# https://github.com/sharkdp/bat
-if has_command bat
-    alias cat="bat --style=header,grid --paging=never"
-    alias less="bat --style=plain --paging=never"
-end
-
-# top, htop -> bottom
-# https://github.com/ClementTsang/bottom
-if has_command btm
-    alias top="btm"
-    alias htop="btm"
-end
-
-# ps -> procs
-# https://github.com/dalance/procs
-if has_command procs
-    alias ps="procs"
-end
-
 # rm -> trash
 # https://github.com/sindresorhus/trash-cli
 if has_command trash
     alias rm="trash"
-end
-
-# ping -> prettyping
-# https://github.com/denilsonsa/prettyping
-if has_command prettyping
-    alias ping="prettyping --nolegend"
 end
 
 # ------------------------------
@@ -159,7 +85,6 @@ if has_command sfw
             case pip
                 __python_package_manager_error
             case add sync
-                # Bypass the GNU date alias because -v requires macOS date.
                 set -l target_date (command date -v-7d +%Y-%m-%d)
 
                 # Run with arguments ordered for uv.
