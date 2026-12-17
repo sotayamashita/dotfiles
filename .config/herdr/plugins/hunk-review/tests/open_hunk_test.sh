@@ -40,7 +40,7 @@ TEST_RUN_ARGS_FILE="${RUN_ARGS_FILE}" \
   HERDR_PLUGIN_ROOT="${PLUGIN_DIR}" \
   "${SCRIPT_PATH}" >/dev/null
 
-rg -Fx -- 'new' "${RUN_ARGS_FILE}" >/dev/null
-rg -F -- "${PLUGIN_DIR}/scripts/open_hunk.sh" "${RUN_ARGS_FILE}" >/dev/null
+grep -Fx -- 'new' "${RUN_ARGS_FILE}" >/dev/null
+grep -F -- "${PLUGIN_DIR}/scripts/open_hunk.sh" "${RUN_ARGS_FILE}" >/dev/null
 
 printf 'PASS: Hunk opens in a pane rooted at the active working tree\n'
