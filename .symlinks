@@ -29,6 +29,9 @@ dir:.claude/skills/*
 .codex/rules/*.rules
 .codex/AGENTS.md
 
+# pi coding agent
+.pi/agent/settings.json
+
 # Fish shell
 .config/fish/*.fish
 

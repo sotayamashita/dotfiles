@@ -1,0 +1,20 @@
+{
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "lastChangelogVersion": "1.10.0",
+  "quietStartup": true,
+  "collapseChangelog": true,
+  "warnings": {
+    "anthropicExtraUsage": false
+  },
+  "packages": [
+    "npm:modern-web-guidance",
+    "npm:@dietrichgebert/ponytail",
+    "npm:@juicesharp/rpiv-ask-user-question",
+    "npm:@tintinweb/pi-subagents",
+    "npm:@juicesharp/rpiv-todo",
+    "npm:pi-simplify"
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:@tintinweb/pi-subagents\",\"scope\":\"user\"}": "0.26.3"
+  }
+}
