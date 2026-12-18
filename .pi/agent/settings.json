@@ -7,12 +7,12 @@
     "anthropicExtraUsage": false
   },
   "packages": [
-    "npm:modern-web-guidance",
-    "npm:@dietrichgebert/ponytail",
-    "npm:@juicesharp/rpiv-ask-user-question",
-    "npm:@tintinweb/pi-subagents",
-    "npm:@juicesharp/rpiv-todo",
-    "npm:pi-simplify"
+    "npm:modern-web-guidance@1.0.4",
+    "npm:@dietrichgebert/ponytail@5.3.3",
+    "npm:@juicesharp/rpiv-ask-user-question@2.16.0",
+    "npm:@tintinweb/pi-subagents@0.26.3",
+    "npm:@juicesharp/rpiv-todo@2.16.0",
+    "npm:pi-simplify@0.2.3"
   ],
   "extensionChangelogVersions": {
     "{\"source\":\"npm:@tintinweb/pi-subagents\",\"scope\":\"user\"}": "0.26.3"
