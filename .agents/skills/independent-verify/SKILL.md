@@ -1,6 +1,7 @@
 ---
-name: verify
+name: independent-verify
 description: Verify code changes against the original request with an independent agent.
+disable-model-invocation: true
 ---
 
 Before implementation, use the original request to identify the starting
