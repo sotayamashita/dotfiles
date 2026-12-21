@@ -8,7 +8,8 @@ mistake a quick glance could lead to. Define what they should be able to
 answer from the first line alone. For an update with no action, use the
 change that matters to them.
 
-Lead with that answer. Keep any exception that changes the action beside
+Make that answer the first visible line, including any heading. Skip generic
+titles. Keep any exception that changes the action beside
 it, including who or what it applies to. Give independent decisions their
 own lines. Align comparable items in a list or table. State shared context
 once and cut background that does not affect interpretation.
