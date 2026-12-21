@@ -31,20 +31,20 @@ facts, numbers, conditions and exceptions. For each group, check what
 changed, what stayed the same and what awaits a decision. Preserve the
 difference between observation and cause, possibility and certainty.
 
-When asked for first-reader testing, keep the first draft as the baseline.
-Use the first-read brief in [editor](../editor/SKILL.md). Give each fresh
-reader only the brief, audience and full text. Keep feedback out of the
-next reader's context.
+When asked for first-reader testing, use the first-read
+brief in [editor](../editor/SKILL.md). Give each fresh
+reader only the brief, audience and draft.
 
-For each reported difficulty, change only the smallest passage responsible.
-Leave everything else verbatim. Check each edit against the source, then
-test the revised text with a different reader using the same brief.
-Keep an edit only if the reader's account shows better understanding or
-flow there without losing meaning or introducing another difficulty.
-Silence alone is inconclusive. Restore the original on a tie, regression
-or missing evidence. If the resulting combination hasn't been tested,
-check it with a fresh reader before adopting it. Report what improved,
-what you reverted and what remains unclear.
+Revise the smallest passage needed to address each
+difficulty. Change surrounding text when the cause
+lies there. Check the revision against the source.
+
+Repeat the same brief with a new reader. Compare their
+understanding with the original draft and its feedback.
+Silence alone does not prove improvement. Undo changes
+that clearly made the text harder to follow.
+
+Report what improved and what remains unclear.
 
 Show the rewrite first. Briefly explain only consequential changes or
 unresolved assumptions unless the user wants copy alone. Distinguish
