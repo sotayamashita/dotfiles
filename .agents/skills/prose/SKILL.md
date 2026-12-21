@@ -8,10 +8,17 @@ words. Trace the conclusion back to the evidence, assumptions and limits
 in the source. Ask if the main point is unclear. Flag missing support
 instead of supplying an unstated premise.
 
-State the point and its scope in the opening. Introduce each prerequisite
-before relying on it. Give each paragraph one role and make the connection
-to the next clear. Keep examples that explain why the claim holds. Cut
-repetition and empty hedges while preserving meaningful qualifications.
+State the point and its scope in the opening. Follow the reader's next
+question. In operational guidance, start each paragraph with a decision
+or action and weave its reason into that paragraph. If a paragraph only
+gives background, move the useful part to the decision it explains.
+Keep examples that explain why the claim holds. Cut repetition.
+
+Read each clause without looking ahead. Name people and actions precisely
+on first mention. If a reader could mistake a partial count for a total,
+rewrite it as two concrete statements. Establish the baseline first.
+Then say what changed relative to it, using a verb that makes the scope
+clear. Explain what the evidence cannot establish and why.
 
 Prefer words from the reader's own feedback, then established product
 and domain terms, then plain language. Use one term per concept. Define
@@ -20,8 +27,16 @@ sources in the edit notes.
 
 Using only the rewrite, try to explain what follows, why, and where it
 stops applying. Compare that explanation with the source. Restore missing
-facts, numbers, conditions and exceptions. Check that observations have
-not become causes, possibilities certainties, or proposals decisions.
+facts, numbers, conditions and exceptions. For each group, check what
+changed, what stayed the same and what awaits a decision. Preserve the
+difference between observation and cause, possibility and certainty.
+
+When asked to test the draft with fresh readers, use the first-read
+brief in [editor](../editor/SKILL.md) if available. Give readers only
+the draft and audience. Use their reports to revise the exact points
+where they backtracked or lost interest. Check the revision against
+the source, then repeat the same brief with a new reader. Report any
+new difficulties as well as those that disappeared.
 
 Show the rewrite first. Briefly explain only consequential changes or
 unresolved assumptions unless the user wants copy alone. Distinguish
