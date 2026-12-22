@@ -9,7 +9,7 @@ When creating or updating HANDOFF.md:
   Keep the reasons for decisions and the evidence needed to avoid repeating
   failed attempts. Omit incidental discussion and chronology that does not
   affect the next steps.
-- Keep it under 60 lines and overwrite it each time.
+- Keep only what the next agent needs to resume, and overwrite it each time.
 - Structure it with these sections:
   - Goal: what the requester wants to achieve, why it matters, and how the recipient can tell it is done. Name the agreed conditions so the successor can report a change of method and continue, or seek agreement before changing a condition.
   - Done: completed items with claim and evidence separated
