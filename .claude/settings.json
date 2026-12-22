@@ -120,7 +120,6 @@
     "frontend-design@claude-plugins-official": true,
     "gopls-lsp@claude-plugins-official": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
-    "context-mode@context-mode": true,
     "skill-creator@anthropic-plugin-directory": true,
     "obsidian@obsidian-skills": true,
     "ponytail@ponytail": true,
@@ -139,12 +138,6 @@
       "source": {
         "source": "github",
         "repo": "anthropics/claude-plugins-official"
-      }
-    },
-    "context-mode": {
-      "source": {
-        "source": "github",
-        "repo": "mksglu/context-mode"
       }
     },
     "obsidian-skills": {
@@ -167,13 +160,14 @@
     }
   },
   "language": "Japanese",
+  "spinnerTipsEnabled": false,
   "alwaysThinkingEnabled": true,
-  "effortLevel": "high",
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "medium"
     }
   },
+  "advisorModel": "fable",
   "pluginConfigs": {
     "ponytail@ponytail": {
       "options": {
@@ -188,5 +182,5 @@
   "skipWorkflowUsageWarning": true,
   "theme": "auto",
   "teammateMode": "tmux",
-  "advisorModel": "fable"
+  "model": "opus"
 }

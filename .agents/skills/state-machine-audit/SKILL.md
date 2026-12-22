@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Find transitions that can leave the system in a wrong or undecided state. Give the reader a path through the code for each finding and distinguish what the model checked, what the code permits and what a test reproduced.
 
-Audit the path in the arguments, defaulting to the current repository. Save `report.md` and all supporting files under `<repo root>/.state-machine-audit/<target>-<YYYYMMDD>/`. Use the repo-relative path with `/` replaced by `-`, or `root` for the whole repo. Add `.state-machine-audit/` once to the file named by `git rev-parse --git-path info/exclude`. Leave the rest of the checkout unchanged. Run TLC from the output directory and reproduction tests in a temporary clone.
+Audit the path in the arguments, defaulting to the current repository. Save `report.md` and all supporting files under `<repo root>/.state-machine-audit/<target>-<YYYYMMDD>/`. Use the repo-relative path with `/` replaced by `-`, or `root` for the whole repo. Add `.state-machine-audit/` once to the file named by `git rev-parse --git-path info/exclude`. Leave the rest of the checkout unchanged. Run TLC from the output directory, giving each run its own fresh `-metadir` under `${TMPDIR:-/tmp}` so concurrent runs do not collide and state files stay out of the checkout. Run reproduction tests in a temporary clone.
 
 ## Inventory and selection
 
@@ -19,7 +19,7 @@ Search the whole target for both kinds of **state carrier**, the data that holds
 
 For each machine, record its name, carrier (`file:line`), states, events and all write sites (`file:line`). For implicit states, list the combinations the code actually produces. Search the **whole repository** for assignments, updates and inserts of each field. Include environment writers outside the target and cite their guards and event sources. Trace indirect effects through queues and other tables, especially sweeps, reapers, retries and dead-letter handlers. For external services, cite the integration point and identify any behaviour you have to assume.
 
-Select the machines the user names, otherwise the top three by risk. Consider money or data loss, concurrent requests or processes, write-site count and unchecked states. Give one line per selection explaining what a model checker can expose. If one test suffices, run it instead of writing a spec. Name a better-suited checker when applicable.
+Select the machines the user names, otherwise the top three by risk. Consider money or data loss, concurrent requests or processes, write-site count and unchecked states. Give one line per selection explaining what a model checker can expose. If one test suffices, write and run that test instead of a spec. Name a better-suited checker when applicable.
 
 ## Transition tables
 
@@ -67,7 +67,7 @@ Trace each counterexample step and suspect table cell to `file:line`. Check test
 - **Intended** — a test or doc pins this behaviour. Cite it and exclude it from triage.
 - **Model artifact** — the code cannot take the model's path. Correct the model and rerun.
 
-Reproduce each bug and spec gap with a test driving the implementation through the trace. Follow the repo's testing rules, integration setup and documented local services. Use a fresh `git clone` of the repo root under `${TMPDIR:-/tmp}` outside the repository so workspace globs cannot pick it up. Verify the clone matches the audited code. Copy the test and output to the audit directory, then remove only the clone you created. If cleanup is refused, give the exact cleanup command. Mark a feasible path without a successful reproduction **traced, not reproduced** and explain why.
+Reproduce each bug and spec gap with a test driving the implementation through the trace. Follow the repo's testing rules, integration setup and documented local services. If that setup needs a download or install, ask the user before continuing. Use a fresh `git clone` of the repo root under `${TMPDIR:-/tmp}` outside the repository so workspace globs cannot pick it up. Verify the clone matches the audited code. Copy the test and output to the audit directory, then remove only the clone you created. If cleanup is refused, give the exact cleanup command. Mark a feasible path without a successful reproduction **traced, not reproduced** and explain why.
 
 For each modelled bug or spec gap, put the smallest proposed fix behind its own constant. Run TLC with each fix alone and with all fixes enabled. Report whether the violated property holds and whether any other property regresses. Identify policy choices a spec gap still needs.
 
@@ -98,11 +98,11 @@ Include or link the transition and correspondence tables, abstractions, assumpti
 
 List coverage limits, including unmodelled machines, suspected carriers, accepted mismatches and separately modelled machines that share carriers or events. Give commands to rerun TLC and each reproducing test, with expected outcomes.
 
-### Completion check
+## Completion check
 
 Read the report on its own. Can the recipient tell what to do first and why, who should change what or decide which question, and how to confirm success? Fill any gaps from the audit evidence. Where evidence runs out, give the specific check needed to proceed.
 
-### Triage scores
+## Triage scores
 
 | Score | S — harm under the conditions scored in O | O — least likely condition on the path | D — quietest path to harm |
 | --- | --- | --- | --- |

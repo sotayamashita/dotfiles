@@ -20,21 +20,6 @@ brew "tealdeer"                 # tldr   (https://github.com/tealdeer-rs/tealdee
 
 
 # ------------------------------
-# Unix Command Alternatives
-# ------------------------------
-brew "coreutils"                # GNU core utilities (https://www.gnu.org/software/coreutils/)
-brew "bat"                      # cat    (https://github.com/sharkdp/bat)
-brew "ripgrep"                  # grep   (https://github.com/BurntSushi/ripgrep)
-brew "fd"                       # find   (https://github.com/sharkdp/fd)
-brew "eza"                      # ls     (https://github.com/eza-community/eza?tab=readme-ov-file)
-brew "sd"                       # sed    (https://github.com/chmln/sd)
-brew "procs"                    # ps     (https://github.com/dalance/procs)
-brew "diskus"                   # du     (https://github.com/sharkdp/diskus)
-brew "bottom"                   # top    (https://github.com/ClementTsang/bottom)
-brew "prettyping"               # ping   (https://github.com/denilsonsa/prettyping)
-
-
-# ------------------------------
 # Git & Diff Review
 # ------------------------------
 brew "git"
@@ -48,6 +33,8 @@ brew "hunk"
 # ------------------------------
 # Code Search, Linting & Formatting
 # ------------------------------
+brew "ripgrep"                  # grep   (https://github.com/BurntSushi/ripgrep)
+brew "fd"                       # find   (https://github.com/sharkdp/fd)
 brew "ast-grep"                 # AST    (https://github.com/ast-grep/ast-grep)
 brew "shellcheck"               # Shell  (https://github.com/koalaman/shellcheck)
 brew "shfmt"                    # Shell  (https://github.com/mvdan/sh)

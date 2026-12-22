@@ -1,0 +1,15 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# Applies to this repository only. The global config is .config/mise/config.toml.
+
+[env]
+# Makes `hk install` write hooks that run through `mise x`.
+HK_MISE = "1"
+
+[settings]
+# Skips releases newer than 7 days (supply-chain cooldown).
+minimum_release_age = "7d"
+
+[tools]
+gitleaks = "8.30.1"
+hk = "2.16.0"
+pkl = "0.33.1"

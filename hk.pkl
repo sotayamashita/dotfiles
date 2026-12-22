@@ -1,0 +1,13 @@
+amends "hk:/Config.pkl"
+import "hk:/Builtins.pkl"
+
+hooks {
+    ["pre-commit"] {
+        steps {
+            // The default scans the whole directory, including ignored local files.
+            ["gitleaks"] = (Builtins.gitleaks) {
+                scan = "staged"
+            }
+        }
+    }
+}

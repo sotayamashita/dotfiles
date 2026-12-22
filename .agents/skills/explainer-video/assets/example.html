@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>Code Mode</title>
+<style>
+  /* Theme: change these per video. */
+  :root { --ink: #1d1b18; --paper: #fbf9f3; --cream: #ece8dc; --coral: #d17a5b; --blue: #a9bfd4; --sand: #dccfb8; --green: #93a57d; --gold: #d9ae52;
+    --font: "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif; }
+
+  /* Stage */
+  body { margin: 0; background: var(--cream); font-family: var(--font); color: var(--ink); }
+  section { position: absolute; inset: 0; overflow: hidden; background: var(--bg, var(--cream)); }
+  svg { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  .caption { position: absolute; left: 160px; right: 160px; bottom: 90px; margin: 0; text-align: center; font-size: 58px; font-weight: 600; line-height: 1.4; text-wrap: balance; white-space: pre-line; word-break: auto-phrase; }
+  .title .caption { bottom: auto; top: 50%; translate: 0 -50%; font-size: 104px; }
+
+  /* Ink */
+  svg * { transform-box: fill-box; transform-origin: center; }
+  .line { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  .shape { stroke: var(--ink); stroke-width: 7; stroke-linejoin: round; }
+  text { font: 600 40px var(--font); fill: var(--ink); text-anchor: middle; }
+
+  /* Motion: starts when the data-at word is spoken; --d adds a stagger. */
+  .pop, .draw, .drop, .type { animation: pop .35s cubic-bezier(.2, .9, .3, 1.2) calc(var(--at, 0s) + var(--d, 0s)) both; }
+  .draw { stroke-dasharray: 1; animation: draw .5s ease-out calc(var(--at, 0s) + var(--d, 0s)) both; }
+  .drop { animation-name: drop; }
+  .type { animation: type 1.6s steps(18) calc(var(--at, 0s) + var(--d, 0s)) both; }
+  @keyframes pop { from { opacity: 0; transform: scale(.7); } }
+  @keyframes draw { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes drop { from { opacity: 0; transform: translateY(-140px); } }
+  @keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+</style>
+<body>
+
+<svg style="visibility:hidden"><defs>
+  <!-- The motif: the AI is always this ball. Put .pop on a <g> around <use x y>, never on the <use>, or it slides in from the side. -->
+  <g id="ai" class="line" transform="scale(1.45)"><ellipse rx="78" ry="60"/><ellipse rx="76" ry="56" transform="rotate(50)"/><ellipse rx="80" ry="58" transform="rotate(105)"/><ellipse rx="58" ry="70" transform="rotate(20)"/><ellipse rx="44" ry="66" transform="rotate(75)"/></g>
+  <!-- The program is always this sheet. -->
+  <g id="program"><rect class="shape" x="-150" y="-190" width="300" height="380" rx="14" fill="var(--paper)"/><path class="line" d="M-105-125H20M-75-70H95M-75-15H60M-75 40H95M-105 95H-20"/></g>
+  <g id="slip"><rect class="shape" x="-150" y="-32" width="300" height="64" rx="8" fill="currentColor"/><path class="line" d="M-115 0H-15M25 0H115" style="stroke-width:5"/></g>
+  <!-- Data the AI or the program reads. -->
+  <g id="data"><rect class="shape" x="-150" y="-190" width="300" height="380" rx="14" fill="var(--paper)"/><path class="line" d="M-105-135H-20M30-135H105M-105-80H-20M30-80H90M-105-25H-20M30-25H105M-105 30H-20M30 30H70M-105 85H-20M30 85H95M-105 140H-20M30 140H60" style="stroke-width:5"/></g>
+  <!-- The answer is always this gold table. -->
+  <g id="answer"><rect class="shape" x="-270" y="-230" width="540" height="460" rx="14" fill="var(--gold)"/><path class="line" d="M-270-140H270M-60-230V230M110-230V230" style="stroke-width:4"/><g style="font-size:30px"><text x="-165" y="-173" style="font-size:30px">サービス</text><text x="25" y="-173" style="font-size:30px">エラー</text><text x="190" y="-173" style="font-size:30px">応答時間</text></g>
+    <path class="line" d="M-225-95H-105M-15-95H70M150-95H230M-225-25H-105M-15-25H60M150-25H205M-225 45H-105M-15 45H50M150 45H230M-225 115H-105M-15 115H35M150 115H190M-225 185H-105M-15 185H20M150 185H215" style="stroke-width:6"/></g>
+</defs></svg>
+
+<section style="--bg:var(--green)" data-hold="6" data-caption="AIに、自社システムの調査を頼みます。">
+  <svg>
+    <rect class="shape" x="300" y="150" width="1320" height="600" rx="28" fill="var(--paper)"/>
+    <g class="pop"><use href="#ai" x="960" y="345"/></g>
+    <rect class="shape" x="370" y="550" width="1180" height="130" rx="20" fill="#fff" style="stroke-width:4"/>
+    <text data-at="調査" class="type" x="410" y="632" style="text-anchor:start;font-size:46px">エラーが多いサービス5つと、その応答時間は？</text>
+  </svg>
+</section>
+
+<section data-caption="AIはまず、全サービスのエラー件数を読み、5つ選びます。">
+  <svg>
+    <g class="pop"><use href="#ai" x="560" y="430"/></g>
+    <g data-at="全サービス"><g class="pop"><use href="#data" x="1280" y="400"/></g><text class="pop" x="1280" y="670">全サービスのエラー件数</text></g>
+    <path data-at="読み" class="line draw" pathLength="1" d="M1080 430H725M765 395L725 430L765 465"/>
+  </svg>
+</section>
+
+<section data-caption="次に、選んだ5つの応答時間を読みます。">
+  <svg>
+    <use href="#ai" x="560" y="430"/>
+    <use href="#data" x="1580" y="400" opacity=".45"/><text x="1580" y="670" opacity=".45">エラー件数</text>
+    <g data-at="応答時間"><g class="pop"><use href="#data" x="1160" y="400"/></g><text class="pop" x="1160" y="670">5つの応答時間</text></g>
+    <path data-at="読み" class="line draw" pathLength="1" d="M970 430H725M765 395L725 430L765 465"/>
+  </svg>
+</section>
+
+<section style="--bg:var(--coral)" data-caption="AIの利用料は、読むほど増えます。&#10;5つ以外の、使わないデータの分もかかります。">
+  <svg>
+    <g class="pop"><use href="#ai" x="960" y="690"/></g>
+    <g data-at="5つ以外"><use href="#slip" class="drop" style="--d:0.00s;color:var(--paper)" x="950" y="520"/><use href="#slip" class="drop" style="--d:0.15s;color:var(--paper)" x="975" y="452"/><use href="#slip" class="drop" style="--d:0.30s;color:var(--gold)" x="940" y="384"/><use href="#slip" class="drop" style="--d:0.45s;color:var(--paper)" x="970" y="316"/><use href="#slip" class="drop" style="--d:0.60s;color:var(--paper)" x="945" y="248"/><use href="#slip" class="drop" style="--d:0.75s;color:var(--paper)" x="980" y="180"/></g>
+    <text data-at="5つ以外" class="pop" style="--d:.5s" x="1330" y="290">使わない</text><text data-at="5つ以外" class="pop" style="--d:.5s" x="1330" y="398">使う</text>
+  </svg>
+</section>
+
+<section style="--bg:var(--blue)" data-caption="Code Modeは、AIがデータを自分で読む代わりに、調べるためのプログラムを書く方法です。" data-say="コードモードは、エーアイがデータを自分で読む代わりに、調べるためのプログラムを書く方法です。">
+  <svg>
+    <g class="pop"><use href="#ai" x="960" y="400"/></g>
+    <g data-at="データ" opacity=".6"><g class="pop"><use href="#data" x="400" y="400"/></g><text class="pop" x="400" y="665">データ</text></g>
+    <path data-at="代わりに" class="line draw" pathLength="1" style="stroke-width:16" d="M250 210L550 590M550 210L250 590"/>
+    <path data-at="調べる" class="line draw" pathLength="1" d="M1120 400H1310M1270 365L1310 400L1270 435"/>
+    <g data-at="プログラム"><g class="pop"><use href="#program" x="1520" y="400"/></g><text class="pop" x="1520" y="665">プログラム</text></g>
+  </svg>
+</section>
+
+<section style="--bg:var(--sand)" data-caption="プログラムがエラー件数を集め、多い順に5つ選びます。">
+  <svg>
+    <g class="pop"><use href="#program" x="350" y="420"/></g>
+    <g data-at="エラー件数"><path class="line draw" pathLength="1" style="stroke-width:34;stroke:var(--paper);--d:0.00s" d="M640 190h208"/><path class="line draw" pathLength="1" style="stroke-width:34;stroke:var(--paper);--d:0.05s" d="M640 256h384"/><path class="line draw" pathLength="1" style="stroke-width:34;stroke:var(--paper);--d:0.10s" d="M640 322h144"/><path class="line draw" pathLength="1" style="stroke-width:34;stroke:var(--paper);--d:0.15s" d="M640 388h344"/><path class="line draw" pathLength="1" style="stroke-width:34;stroke:var(--paper);--d:0.20s" d="M640 454h248"/><path class="line draw" pathLength="1" style="stroke-width:34;stroke:var(--paper);--d:0.25s" d="M640 520h288"/><path class="line draw" pathLength="1" style="stroke-width:34;stroke:var(--paper);--d:0.30s" d="M640 586h96"/><path class="line draw" pathLength="1" style="stroke-width:34;stroke:var(--paper);--d:0.35s" d="M640 652h184"/></g>
+    <g data-at="多い順"><path class="line draw" pathLength="1" style="stroke-width:34;stroke:var(--gold);--d:0.0s" d="M1150 190H1650"/><path class="line draw" pathLength="1" style="stroke-width:34;stroke:var(--gold);--d:0.1s" d="M1150 256H1588"/><path class="line draw" pathLength="1" style="stroke-width:34;stroke:var(--gold);--d:0.2s" d="M1150 322H1526"/><path class="line draw" pathLength="1" style="stroke-width:34;stroke:var(--gold);--d:0.3s" d="M1150 388H1464"/><path class="line draw" pathLength="1" style="stroke-width:34;stroke:var(--gold);--d:0.4s" d="M1150 454H1402"/><path class="line draw" pathLength="1" style="stroke-width:34;stroke:var(--paper);--d:0.5s" d="M1150 520H1340"/><path class="line draw" pathLength="1" style="stroke-width:34;stroke:var(--paper);--d:0.6s" d="M1150 586H1278"/><path class="line draw" pathLength="1" style="stroke-width:34;stroke:var(--paper);--d:0.7s" d="M1150 652H1216"/></g>
+  </svg>
+</section>
+
+<section style="--bg:var(--sand)" data-caption="その5つの応答時間も調べて、1つの表にまとめます。">
+  <svg>
+    <use href="#program" x="350" y="420"/>
+    <g data-at="応答時間"><g class="pop"><use href="#data" x="800" y="420"/></g><text class="pop" x="800" y="680">応答時間</text></g>
+    <path data-at="1つの表" class="line draw" pathLength="1" d="M980 420H1130M1090 385L1130 420L1090 455"/>
+    <g data-at="表" class="pop"><use href="#answer" x="1440" y="420"/></g>
+  </svg>
+</section>
+
+<section data-caption="AIが読むのは、できあがった5行の表だけです。">
+  <svg>
+    <g class="pop"><use href="#ai" x="560" y="420"/></g>
+    <g data-at="できあがった" class="pop"><use href="#answer" x="1300" y="420"/></g>
+    <path data-at="表だけ" class="line draw" pathLength="1" d="M1000 420H725M765 385L725 420L765 455"/>
+  </svg>
+</section>
+
+<section style="--bg:var(--coral)" data-caption="データの変更まで任せるなら注意。&#10;途中で止まると、一部だけ変更されたデータが残ります。">
+  <svg>
+    <path class="line" d="M450 400H1470"/>
+    <g data-at="変更"><rect class="shape pop" x="330" y="300" width="240" height="200" rx="16" fill="var(--paper)"/><rect class="shape pop" style="--d:.1s" x="840" y="300" width="240" height="200" rx="16" fill="var(--paper)"/><rect class="shape pop" style="--d:.2s" x="1350" y="300" width="240" height="200" rx="16" fill="var(--paper)"/></g>
+    <g data-at="途中"><rect class="shape pop" x="1350" y="300" width="240" height="200" rx="16" fill="var(--ink)"/><path class="line draw" pathLength="1" style="stroke:var(--paper);stroke-width:14" d="M1425 355L1515 445M1515 355L1425 445"/><text class="pop" x="1470" y="585">止まった</text></g>
+    <g data-at="一部だけ"><path class="line draw" pathLength="1" style="stroke-width:14" d="M400 400L440 440L510 360"/><path class="line draw" pathLength="1" style="stroke-width:14;--d:.2s" d="M910 400L950 440L1020 360"/><text class="pop" x="450" y="585">変更済み</text><text class="pop" style="--d:.2s" x="960" y="585">変更済み</text></g>
+  </svg>
+</section>
+
+<section data-caption="データを1回読めば答えが出るなら、Code Modeは要りません。" data-say="データを一回読めば答えが出るなら、コードモードは要りません。">
+  <svg>
+    <g class="pop"><use href="#ai" x="560" y="420"/></g>
+    <g data-at="1回"><g class="pop"><use href="#data" x="1280" y="400"/></g><text class="pop" x="1280" y="670">1回で足りる</text></g>
+    <path data-at="答え" class="line draw" pathLength="1" d="M1080 420H725M765 385L725 420L765 455"/>
+  </svg>
+</section>
+
+<section class="title" data-hold="5" data-caption="集めて整理するのはプログラム。&#10;答えを考えるのはAI。" data-say="集めて整理するのはプログラム。答えを考えるのはエーアイ。">
+  <svg>
+    <g class="pop"><use href="#ai" x="960" y="200"/></g>
+    <text class="pop" style="--d:2s;font-size:52px" x="960" y="840">Code Mode</text>
+    <text class="pop" style="--d:2s;font-size:30px" x="960" y="920">出典 The Code Mode Pattern Explained（Bilgin Ibryam）</text>
+    <text class="pop" style="--d:2s;font-size:30px" x="960" y="975">非公式の解説です。画面はイメージです。</text>
+  </svg>
+</section>
+</body>
+</html>

@@ -24,6 +24,7 @@ live in `.agents/AGENTS.md` and are symlinked into Claude/Codex homes.
 - Run `./scripts/mcp.py --dry-run` to preview MCP server registration, then `./scripts/mcp.py` to apply it.
 - Run `./scripts/herdr.py --dry-run` to preview Herdr plugin and agent integration registration, then `./scripts/herdr.py` to apply it.
 - Run each `python3 scripts/test_*.py` after changing the script beside it.
+- After a fresh clone, run `mise trust`, `mise install`, then `mise x -- hk install` to enable the pre-commit hook for this repository only.
 - For installers, run the specific script and confirm the tool/version installs cleanly.
 
 ## Symlink Workflow
