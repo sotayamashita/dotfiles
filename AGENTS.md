@@ -22,7 +22,6 @@ live in `.agents/AGENTS.md` and are symlinked into Claude/Codex homes.
 - Run `./scripts/symlink.py` to create symlinks defined in .symlinks.
 - Validate changes by spot-checking created links in $HOME.
 - Run `./scripts/mcp.py --dry-run` to preview MCP server registration, then `./scripts/mcp.py` to apply it.
-- Run `./scripts/herdr.py --dry-run` to preview Herdr plugin and agent integration registration, then `./scripts/herdr.py` to apply it.
 - Run each `python3 scripts/test_*.py` after changing the script beside it.
 - After a fresh clone, run `mise trust`, `mise install`, then `mise x -- hk install` to enable the pre-commit hook for this repository only.
 - For installers, run the specific script and confirm the tool/version installs cleanly.
@@ -38,7 +37,7 @@ live in `.agents/AGENTS.md` and are symlinked into Claude/Codex homes.
 ## Project Structure
 
 - Root contains dotfiles and config assets (.gitconfig, Brewfile, .config/, .claude/, .codex/).
-- scripts/ holds automation, each with a test_*.py beside it: symlink.py manages symlinks from repo into $HOME via .symlinks; mcp.py and herdr.py re-create registrations that live in untracked machine state (Claude/Codex MCP config, Herdr's plugins.json, Herdr's per-agent herdr-agent-state.sh) rather than in symlinkable files, and herdr.py additionally rewrites the SessionStart hook Herdr appends to tracked agent configs back to its portable form.
+- scripts/ holds automation, each with a test_*.py beside it: symlink.py manages symlinks from repo into $HOME via .symlinks; mcp.py re-creates MCP registrations that live in untracked machine state (Claude/Codex MCP config) rather than in symlinkable files.
 - scripts/find_broken_symlinks.py lists broken symlinks under a directory, and scripts/remove_broken_symlinks.py previews them or removes them with `--delete`.
 - .agents/ contains vendor-neutral global coding-agent defaults and local skills.
 - .claude/ and .codex/ contain tool-specific config that may symlink to .agents/.

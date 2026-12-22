@@ -69,7 +69,6 @@ brew "resvg"                    # SVG rendering
 # AI Agents & Integrations
 # ------------------------------
 brew "pi-coding-agent"
-brew "herdr"
 brew "agent-browser"
 brew "dmtrkovalenko/fff/fff-mcp"
 
