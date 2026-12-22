@@ -67,7 +67,7 @@ dir:.claude/skills/*
 Brewfile
 
 # pnpm
-.config/pnpm/rc
+.config/pnpm/config.yaml
 
 # npm
 .npmrc
