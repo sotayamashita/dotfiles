@@ -72,8 +72,5 @@ Brewfile
 # npm
 .npmrc
 
-# uv (Python package installer)
-.config/uv/uv.toml
-
 # Bun
 bunfig.toml
