@@ -1,3 +1,7 @@
+[settings]
+# Skips releases newer than 7 days (supply-chain cooldown).
+minimum_release_age = "7d"
+
 [tools]
 age = "latest"
 
