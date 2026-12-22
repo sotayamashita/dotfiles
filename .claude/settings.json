@@ -160,6 +160,7 @@
     }
   },
   "language": "Japanese",
+  "spinnerTipsEnabled": false,
   "alwaysThinkingEnabled": true,
   "modelSettings": {
     "claude-opus-5-5": {
@@ -181,5 +182,5 @@
   "skipWorkflowUsageWarning": true,
   "theme": "auto",
   "teammateMode": "tmux",
-  "spinnerTipsEnabled": false
+  "model": "opus"
 }
