@@ -115,7 +115,8 @@ function install(timing) {
 }
 
 chrome = spawn(chromePath, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${join(tmp, "chrome")}`,
-  "--hide-scrollbars", "--no-first-run", "--disable-renderer-backgrounding", "--disable-background-timer-throttling", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+  "--hide-scrollbars", "--no-first-run", "--disable-renderer-backgrounding", "--disable-background-timer-throttling",
+  "--disable-gpu-vsync", "--disable-frame-rate-limit", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] }); // without these two, each screenshot waits for the screen to refresh
 const port = await new Promise((ok, no) => {
   let log = "";
   chrome.stderr.on("data", (d) => { log += d; const m = log.match(/127\.0\.0\.1:(\d+)/); if (m) ok(m[1]); });
@@ -205,7 +206,7 @@ if (stills) {
     audioArgs.push(...clips.flatMap((c) => ["-i", c.file]), "-filter_complex", mix, "-map", "0:v", "-map", "[a]", "-c:a", "aac", "-b:a", "192k");
   }
   await run("ffmpeg", [...pictures, ...audioArgs,
-    "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-t", String(clock), "-movflags", "+faststart", out]);
+    "-c:v", "libx264", "-preset", "superfast", "-crf", "18", "-pix_fmt", "yuv420p", "-t", String(clock), "-movflags", "+faststart", out]);
 }
 console.log(out);
 process.exit(problems.length ? 1 : 0); // Chrome is still running and would keep Node alive
