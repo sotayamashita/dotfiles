@@ -14,7 +14,6 @@ brew "zsh"
 brew "bash"
 brew "fish"
 brew "starship"
-brew "thefuck"                  # Auto-correct mistyped commands
 brew "fzf"                      # fuzzy  (https://github.com/junegunn/fzf)
 brew "tealdeer"                 # tldr   (https://github.com/tealdeer-rs/tealdeer)
 
@@ -26,7 +25,6 @@ brew "git"
 brew "gh"
 brew "lazygit"
 brew "delta"
-brew "diff-so-fancy"
 brew "hunk"
 
 
