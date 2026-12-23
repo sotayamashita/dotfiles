@@ -72,12 +72,6 @@
     # Make `git push` push relevant annotated tags when pushing branches out.
     followTags = true
 
-[color "diff-highlight"]
-    oldNormal    = red bold
-    oldHighlight = red bold 52
-    newNormal    = green bold
-    newHighlight = green bold 22
-
 [color "diff"]
     meta         = 11
     frag         = magenta bold
@@ -90,30 +84,17 @@
 # URL shorthands
 [url "git@github.com:"]
     insteadOf     = "gh:"
-    pushInsteadOf = "github:"
     pushInsteadOf = "git://github.com/"
-
-[url "git://github.com/"]
-    insteadOf     = "github:"
 
 [url "git@gist.github.com:"]
     insteadOf     = "gst:"
-    pushInsteadOf = "gist:"
     pushInsteadOf = "git://gist.github.com/"
-
-[url "git://gist.github.com/"]
-    insteadOf     = "gist:"
 
 [diff]
     colorMoved = default
 
 [pull]
 	rebase = false
-
-[filter "jupyternotebook"]
-	clean = jupyter nbconvert --to notebook --ClearOutputPreprocessor.enabled=True --stdout %f
-	smudge = cat
-	required = true
 
 [hook "require-gpgsign-true"]
     event = pre-commit
