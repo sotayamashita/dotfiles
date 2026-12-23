@@ -70,7 +70,7 @@ Only when the user asks for it, add `--voice`. Scene lengths then come from the 
 
 ```bash
 node <skill>/scripts/render.mjs video.html stills.png --stills   # two stills per scene, seconds
-node <skill>/scripts/render.mjs video.html video.mp4             # about half a minute
+node <skill>/scripts/render.mjs video.html video.mp4             # under half a minute
 ffmpeg -y -i video.mp4 -vf "fps=2,scale=480:-1,tile=10x15" -frames:v 1 motion.png
 ```
 
