@@ -1,8 +1,10 @@
 #!/usr/bin/env node
-// Usage: render.mjs <video.html> [out.mp4] [--stills] [--voice]
+// Usage: render.mjs <video.html> [out.mp4] [--stills] [--voice [--send=<hash>]]
 // Times each <section data-caption> to its reading time, or to its narration with --voice, captures frames in Chrome, writes an MP4.
+// --voice sends the narration text to ElevenLabs, and only after --send names the exact text printed by the run before.
 import { spawn, execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { createHash } from "node:crypto";
 import { existsSync, linkSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -14,7 +16,7 @@ const args = process.argv.slice(2);
 const stills = args.includes("--stills"), voiced = args.includes("--voice");
 const [input, output] = args.filter((a) => !a.startsWith("--"));
 if (!input || !existsSync(input)) {
-  console.error("usage: render.mjs <video.html> [out.mp4] [--stills] [--voice]");
+  console.error("usage: render.mjs <video.html> [out.mp4] [--stills] [--voice [--send=<hash>]]");
   process.exit(2);
 }
 const html = resolve(input);
@@ -64,7 +66,8 @@ async function openTab(port) {
 }
 
 // Runs in the page. Builds captions, then pauses every animation so seek(t) is deterministic.
-function install(timing) {
+function install(timing, voiced) {
+  document.documentElement.classList.toggle("voiced", voiced); // lets a page hide captions the voice already says
   const problems = [];
   const scenes = [...document.querySelectorAll("section")].map((el, i) => {
     const { start, end, voiceStart, voiceEnd } = timing[i];
@@ -125,24 +128,46 @@ const port = await new Promise((ok, no) => {
 });
 
 const first = await openTab(port);
-const { lang, voice, rate, scenes } = await first.evaluate(`({
-  lang: document.documentElement.lang, voice: document.body.dataset.voice, rate: document.body.dataset.rate,
+const { lang, voice, model, rate, scenes } = await first.evaluate(`({
+  lang: document.documentElement.lang, voice: document.body.dataset.voice, model: document.body.dataset.model, rate: document.body.dataset.rate,
   scenes: [...document.querySelectorAll("section")].map((s) => ({ caption: s.dataset.caption ?? "", say: s.dataset.say ?? s.dataset.caption ?? "", hold: Number(s.dataset.hold ?? 0) }))
 })`);
 if (!lang || !scenes.length) throw new Error("the page needs <html lang> and at least one <section>");
 
-// audio/<scene number>.wav beside the page replaces the macOS voice.
-const audio = await Promise.all(scenes.map(async ({ say }, i) => {
+// audio/<scene number>.wav beside the page replaces the generated voice. Generated clips are kept by their text, so a rerun sends only new sentences.
+const sha = (v) => createHash("sha256").update(JSON.stringify(v)).digest("hex").slice(0, 12);
+const audioDir = join(dirname(html), "audio");
+const clips = scenes.map(({ say }, i) => {
   if (!voiced || !say) return null;
-  const own = join(dirname(html), "audio", `${i + 1}.wav`);
-  const file = existsSync(own) ? own : join(tmp, `${i + 1}.aiff`);
-  if (file !== own) {
-    const text = join(tmp, `${i + 1}.txt`);
-    writeFileSync(text, say);
-    await run("say", ["-v", voice ?? (lang.startsWith("ja") ? "Kyoko" : "Samantha"), ...(rate ? ["-r", rate] : []), "-o", file, "-f", text]);
+  const own = join(audioDir, `${i + 1}.wav`);
+  return existsSync(own) ? { file: own } : { file: join(audioDir, "cache", `${sha([voice, model, rate, say])}.mp3`), say, scene: i + 1 };
+});
+const unsent = clips.filter((c) => c?.say && !existsSync(c.file));
+if (unsent.length) {
+  if (!voice) throw new Error("set data-voice on <body> to an ElevenLabs voice id");
+  const approval = sha([voice, unsent.map((c) => c.say)]);
+  if (!args.includes(`--send=${approval}`)) {
+    console.log(`SEND  ${unsent.length} sentences, ${unsent.reduce((n, c) => n + c.say.length, 0)} characters, to api.elevenlabs.io, which stores them (voice ${voice})`);
+    unsent.forEach((c) => console.log(`${String(c.scene).padStart(2)}  ${c.say}`));
+    console.log(`Nothing was sent. Check each sentence, then rerun with --send=${approval}`);
+    process.exit(3);
   }
-  const { stdout } = await run("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file]);
-  return { file, duration: Number(stdout) };
+  const key = process.env.ELEVENLABS_API_KEY;
+  if (!key) throw new Error("ELEVENLABS_API_KEY is not set");
+  mkdirSync(join(audioDir, "cache"), { recursive: true });
+  for (const c of unsent) {
+    const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voice)}`, {
+      method: "POST", headers: { "xi-api-key": key, "content-type": "application/json" },
+      body: JSON.stringify({ text: c.say, ...(model && { model_id: model }), ...(rate && { voice_settings: { speed: Number(rate) } }) }),
+    });
+    if (!res.ok) throw new Error(`ElevenLabs answered ${res.status} for scene ${c.scene}: ${(await res.text()).slice(0, 300)}`);
+    writeFileSync(c.file, Buffer.from(await res.arrayBuffer()));
+  }
+}
+const audio = await Promise.all(clips.map(async (c) => {
+  if (!c) return null;
+  const { stdout } = await run("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", c.file]);
+  return { file: c.file, duration: Number(stdout) };
 }));
 
 let clock = 0;
@@ -154,7 +179,7 @@ const timing = scenes.map(({ caption, hold }, i) => {
   clock = Math.ceil(Math.max(audio[i] ? voiceEnd + TAIL : start + reading + 1.2, start + hold) * FPS) / FPS;
   return { start, voiceStart, voiceEnd, end: clock };
 });
-const setup = `(${install})(${JSON.stringify(timing)})`;
+const setup = `(${install})(${JSON.stringify(timing)}, ${voiced})`;
 const { problems, settled } = await first.evaluate(setup);
 timing.forEach((t, i) => {
   const s = t.end - t.start;
@@ -197,13 +222,13 @@ mkdirSync(dirname(out), { recursive: true });
 if (stills) {
   await run("ffmpeg", [...pictures, "-vf", `scale=640:-1,tile=4x${Math.ceil(jobs.length / 4)}`, "-frames:v", "1", out]);
 } else {
-  const clips = audio.flatMap((a, i) => a ? [{ file: a.file, ms: Math.round(timing[i].voiceStart * 1000) }] : []);
+  const tracks = audio.flatMap((a, i) => a ? [{ file: a.file, ms: Math.round(timing[i].voiceStart * 1000) }] : []);
   const audioArgs = [];
-  if (clips.length) {
-    const delays = clips.map((c, i) => `[${i + 1}:a]aresample=48000,aformat=channel_layouts=stereo,adelay=${c.ms}:all=1[a${i}]`);
-    const labels = clips.map((_, i) => `[a${i}]`).join("");
-    const mix = `${delays.join(";")};${labels}amix=inputs=${clips.length}:normalize=0,loudnorm=I=-16:TP=-1.5,aresample=48000,apad[a]`;
-    audioArgs.push(...clips.flatMap((c) => ["-i", c.file]), "-filter_complex", mix, "-map", "0:v", "-map", "[a]", "-c:a", "aac", "-b:a", "192k");
+  if (tracks.length) {
+    const delays = tracks.map((c, i) => `[${i + 1}:a]aresample=48000,aformat=channel_layouts=stereo,adelay=${c.ms}:all=1[a${i}]`);
+    const labels = tracks.map((_, i) => `[a${i}]`).join("");
+    const mix = `${delays.join(";")};${labels}amix=inputs=${tracks.length}:normalize=0,loudnorm=I=-16:TP=-1.5,aresample=48000,apad[a]`;
+    audioArgs.push(...tracks.flatMap((c) => ["-i", c.file]), "-filter_complex", mix, "-map", "0:v", "-map", "[a]", "-c:a", "aac", "-b:a", "192k");
   }
   await run("ffmpeg", [...pictures, ...audioArgs,
     "-c:v", "libx264", "-preset", "superfast", "-crf", "18", "-pix_fmt", "yuv420p", "-t", String(clock), "-movflags", "+faststart", out]);

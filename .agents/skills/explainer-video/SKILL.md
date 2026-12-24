@@ -64,7 +64,24 @@ Rules the example follows:
 
 ### Narration
 
-Only when the user asks for it, add `--voice`. Scene lengths then come from the voice, which is the macOS `say` command. Set `data-voice` and `data-rate` on `<body>` to change it. For a better voice, put `audio/<scene number>.wav` beside the page.
+Add `--voice`. Scene lengths then come from the voice. The voice is ElevenLabs, which stores every sentence it receives and may train on it, so the renderer holds the text until you have judged it:
+
+1. Run with `--voice`. It prints each sentence it would send, sends nothing, and ends with a `--send=<hash>`.
+2. Judge every printed sentence by where its facts come from.
+   - **Public** (a published page, an open-source repository): send.
+   - **Private** (names, paths or design of a private repository, a person, a customer, an unreleased plan): rewrite the sentence in general words. If it then stops explaining, show the user the exact sentences and send on their yes.
+   - **Secret** (a key, a token, a password, an internal host): cut it. A secret is never sent.
+3. Rerun with the printed `--send=<hash>`. An edited sentence changes the hash, so judge the new list from step 1.
+
+Sent sentences are kept in `audio/cache/` beside the page, so later renders resend only what changed.
+
+| On `<body>` | Effect |
+|---|---|
+| `data-voice` | ElevenLabs voice id. Required; ask the user for theirs |
+| `data-model` | ElevenLabs model id. Omit for the API default |
+| `data-rate` | Speed, where 1 is normal |
+
+The key is read from `ELEVENLABS_API_KEY`. When it is missing, ask the user to export it in their shell. For the user's own recording, put `audio/<scene number>.wav` beside the page; that scene is then not sent.
 
 ## 5. Check
 
@@ -78,7 +95,7 @@ ffmpeg -y -i video.mp4 -vf "fps=2,scale=480:-1,tile=10x15" -frames:v 1 motion.pn
 2. **First reader.** Give a fresh subagent only `stills.png`, the captions as text, and the first-read brief from the Draft section of the `editor` skill. Leave out questions about the content: they tell the reader what to look for and hide the sentences that trip a real viewer. The brief always yields stumbles, so sort them: fix what the reader still had wrong at the end, and what an earlier reader also quoted; leave the rest. After a fix, ask a new reader. Stop when the reader's account of what it is, why it matters and the catch is right and nothing is left to fix, or after three readers, and report what remains.
 3. **Motion.** Render the MP4 and look at `motion.png`, one frame every half second: each object arrives with its word, in order, in place.
 
-With narration, transcribe the MP4's audio if a speech-to-text tool is available: a word it mishears is one a listener may mishear, so respell or replace it. Name the voice used, and say that you could not judge by ear how natural it sounds.
+With narration, transcribe the MP4's audio if a speech-to-text tool is available: a word it mishears is one a listener may mishear, so respell or replace it. Name the voice used, list the sentences sent to ElevenLabs, and say that you could not judge by ear how natural it sounds.
 
 Done when all three checks pass on the final version. On the last scene, credit the source and say that the explainer is unofficial and its screens are illustrative.
 
