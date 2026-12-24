@@ -50,6 +50,7 @@
     ],
     "defaultMode": "auto"
   },
+  "model": "opus",
   "hooks": {
     "PostToolUse": [
       {
@@ -124,7 +125,8 @@
     "ponytail@ponytail": true,
     "modern-web-guidance@googlechrome": true,
     "typescript-native-lsp@anthropic-plugin-directory": true,
-    "cc-plugin-you-should-know@builtin": true
+    "cc-plugin-you-should-know@builtin": true,
+    "elevenlabs@elevenlabs": true
   },
   "extraKnownMarketplaces": {
     "openai-codex": {
@@ -156,6 +158,12 @@
         "source": "github",
         "repo": "GoogleChrome/modern-web-guidance"
       }
+    },
+    "elevenlabs": {
+      "source": {
+        "source": "github",
+        "repo": "elevenlabs/plugin"
+      }
     }
   },
   "language": "Japanese",
@@ -180,6 +188,5 @@
   "skipDangerousModePermissionPrompt": true,
   "skipWorkflowUsageWarning": true,
   "theme": "auto",
-  "teammateMode": "tmux",
-  "model": "opus"
+  "teammateMode": "tmux"
 }
