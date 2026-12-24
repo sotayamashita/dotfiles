@@ -74,13 +74,13 @@ The voice is ElevenLabs. It stores every sentence it receives and may train on i
    - **Public** (a published page, an open-source repository): send.
    - **Private** (names, paths or design of a private repository, a person, a customer, an unreleased plan): rewrite the sentence in general words. If it then stops explaining, show the user the exact sentences and send on their yes.
    - **Secret** (a key, a token, a password, an internal host): cut it. A secret is never sent.
-3. For each sentence that passed, call `elevenlabs:creative_generate_speech` with the listed text as `prompt`, `model_id` `eleven_v4`, `generations_count` 1 and `voice_id` `gI1IZrq6XIXhWc3xZ4zn`, or the voice the user names. Pass the first call's `flow_id` to the rest. Each call spends the user's credits, so send a sentence once.
-4. Read the clips' links with `elevenlabs:creative_get_generations`, four ids a call, and download each `preview_url` to `audio/<listed name>.mp3` beside the page.
-5. Run step 1 again. When it lists nothing, every scene has its clip. A sentence edited later is listed again; return to step 2 for it.
+3. For each sentence that passed, call `mcp__plugin_elevenlabs_elevenlabs__creative_generate_speech` with the listed text as `prompt`, `model_id` `eleven_v4`, `generations_count` 1 and `voice_id` `gI1IZrq6XIXhWc3xZ4zn`, or the voice the user names. Pass the first call's `flow_id` to the rest. Each call spends the user's credits, so send a sentence once.
+4. Read the clips' links with `mcp__plugin_elevenlabs_elevenlabs__creative_get_generations`, four ids a call, and download each `preview_url` to `audio/<listed name>.mp3` beside the page.
+5. Run step 1 again. With every clip in place it renders `video.mp4` and prints each scene's length, now taken from its clip. A sentence edited later is listed again; return to step 2 for it.
 
 A clip belongs to its sentence, so unchanged sentences are never sent twice. To change the voice, delete `audio/` and start from step 1.
 
-When no `elevenlabs` tool is available, ask the user to install the ElevenLabs plugin and sign in to its MCP server themselves.
+When these tools are missing, ask the user to install the ElevenLabs plugin and sign in to its MCP server themselves.
 
 ## Motion
 
