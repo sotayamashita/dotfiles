@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>render.mjs</title>
+<style>
+  /* Theme: change these per video. One background per form the data takes. */
+  :root { --ink: #16202e; --source: #f5d63d; --rows: #e9eef5; --frames: #cfe3d4; --result: #2a62a6; --mark: #fff;
+    --font: "Hiragino Sans", sans-serif; --mono: "SF Mono", Menlo, monospace; }
+
+  /* Stage */
+  body { margin: 0; font-family: var(--font); color: var(--ink); }
+  section { position: absolute; inset: 0; overflow: hidden; background: var(--bg, var(--source)); }
+  .caption { position: absolute; left: 160px; right: 160px; bottom: 170px; margin: 0; text-align: center; font-size: 44px; font-weight: 600; line-height: 1.4; white-space: pre-line; word-break: auto-phrase; }
+  .voiced .caption { display: none; } /* narrated: the voice says the sentence, the label stays on screen */
+  h1 { position: absolute; left: 120px; top: 440px; margin: 0; font: 700 110px var(--mono); }
+  pre { position: absolute; left: 120px; top: 220px; margin: 0; font: 500 36px/1.6 var(--mono); }
+  mark { background: var(--mark); color: var(--ink); padding: 2px 8px; border-radius: 6px; }
+  .result { position: absolute; right: 0; top: 0; bottom: 0; width: 720px; background: var(--result); color: #fff; }
+  .result pre { left: 80px; }
+  section:has(.result) .caption { right: 880px; }
+
+  /* Stage label: name, where it lives, what it does. */
+  .label { position: absolute; left: 1240px; top: 300px; }
+  .label b { display: block; font-size: 68px; }
+  .label code { display: block; margin: 14px 0; font: 30px var(--mono); }
+  .label span { font-size: 36px; }
+
+  /* Every stage is always listed; .done and .now show where the example is. */
+  .bar { position: absolute; left: 60px; right: 60px; bottom: 60px; display: flex; gap: 12px; font-size: 26px; }
+  .bar i { flex: 1; padding-top: 14px; border-top: 8px solid color-mix(in srgb, currentColor 22%, transparent); font-style: normal; opacity: .55; }
+  .bar .done, .bar .now { border-top-color: currentColor; }
+  .bar .done { opacity: .8; }
+  .bar .now { font-weight: 700; opacity: 1; }
+
+  /* Motion: starts when the data-at word is spoken; --d adds a stagger. */
+  .in { animation: in .3s ease-out calc(var(--at, 0s) + var(--d, 0s)) both; }
+  @keyframes in { from { opacity: 0; transform: translateY(14px); } }
+</style>
+<body>
+
+<!-- 1. Name -->
+<section data-caption="render.mjsは、HTMLを動画にします。" data-say="レンダーは、エイチティーエムエルを動画にします。">
+  <h1 class="in">render.mjs</h1>
+</section>
+
+<!-- 2. Promise: the input beside the output, before any stage -->
+<section data-caption="場面を書いたページが、1本のMP4になります。" data-say="場面を書いたページが、一本のエムピーフォーになります。">
+  <pre>&lt;section
+  data-caption="AIに調査を頼みます。"&gt;
+&lt;section
+  data-caption="プログラムが表にまとめます。"&gt;</pre>
+  <div data-at="MP4" class="result in"><pre>video.mp4
+6.0秒  180コマ</pre></div>
+</section>
+
+<!-- 3. Stages: the same example, changed in place -->
+<section style="--bg:var(--rows)" data-caption="まずページを開き、場面ごとの文を取り出します。">
+  <pre data-at="文" class="in">1  AIに調査を頼みます。
+2  プログラムが表にまとめます。</pre>
+  <div class="label"><b>読む</b><code>scripts/render.mjs  scenes</code><span>場面の文を取り出す</span></div>
+  <div class="bar"><i class="now">読む</i><i>時間を決める</i><i>撮る</i><i>つなぐ</i></div>
+</section>
+
+<section style="--bg:var(--rows)" data-caption="文の長さから、場面の始まりと長さを決めます。">
+  <pre>1  AIに調査を頼みます。　　　   <mark data-at="始まり" class="in">0.0秒</mark> <mark data-at="長さを" class="in">+2.8秒</mark>
+2  プログラムが表にまとめます。  <mark data-at="始まり" class="in">2.8秒</mark> <mark data-at="長さを" class="in">+3.2秒</mark></pre>
+  <div class="label"><b>時間を決める</b><code>scripts/render.mjs  timing</code><span>7文字を1秒で読む</span></div>
+  <div class="bar"><i class="done">読む</i><i class="now">時間を決める</i><i>撮る</i><i>つなぐ</i></div>
+</section>
+
+<section style="--bg:var(--frames)" data-caption="1秒を30コマに分け、1コマずつ撮ります。" data-say="一秒を三十コマに分け、一コマずつ撮ります。">
+  <pre>0.0秒  <mark data-at="1コマずつ" class="in">00000.jpg</mark>
+2.8秒  <mark data-at="1コマずつ" class="in" style="--d:.15s">00084.jpg</mark>
+6.0秒  <mark data-at="1コマずつ" class="in" style="--d:.3s">00179.jpg</mark> まで</pre>
+  <div class="label"><b>撮る</b><code>scripts/render.mjs  seek</code><span>その時刻の絵を撮る</span></div>
+  <div class="bar"><i class="done">読む</i><i class="done">時間を決める</i><i class="now">撮る</i><i>つなぐ</i></div>
+</section>
+
+<section style="--bg:var(--result);color:#fff" data-caption="最後にffmpegがコマをつなぎ、動画にします。" data-say="最後にエフエフエムペグがコマをつなぎ、動画にします。">
+  <pre data-at="動画" class="in">video.mp4
+6.0秒  180コマ</pre>
+  <div class="label"><b>つなぐ</b><code>scripts/render.mjs  ffmpeg</code><span>コマを1本にする</span></div>
+  <div class="bar"><i class="done">読む</i><i class="done">時間を決める</i><i class="done">撮る</i><i class="now">つなぐ</i></div>
+</section>
+</body>
+</html>
