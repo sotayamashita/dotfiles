@@ -2,7 +2,7 @@
 
 A demo shows what a thing **can do**. An explainer says what it **is**, starting from what the viewer already knows. Viewers may be reading in a second language, so every sentence reaches them twice at once: as a short caption and as a picture that means the same thing. Missing one still leaves the other.
 
-About a minute, captioned, silent unless the user asks for narration. Template: [../assets/example.html](../assets/example.html).
+About a minute, captioned, silent unless the user asks for narration.
 
 ## 1. Facts
 

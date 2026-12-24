@@ -2,7 +2,7 @@
 
 The viewer is about to read or review this code. One example goes in at the start and comes out at the end, and the viewer watches every stage change it. The voice says what each stage does; the screen shows the example changing and names where the stage lives.
 
-15 to 30 seconds, always narrated. Template: [../assets/code.html](../assets/code.html).
+15 to 30 seconds, always narrated.
 
 ## 1. Facts
 
