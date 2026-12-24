@@ -12,6 +12,7 @@ import { pathToFileURL } from "node:url";
 
 const run = promisify(execFile);
 const FPS = 30, LEAD = 0.25, TAIL = 0.45, WORKERS = 5;
+const KEY = "op://Private/ElevenLabs/credential"; // 1Password asks the user to approve each read
 const args = process.argv.slice(2);
 const stills = args.includes("--stills"), voiced = args.includes("--voice");
 const [input, output] = args.filter((a) => !a.startsWith("--"));
@@ -152,8 +153,9 @@ if (unsent.length) {
     console.log(`Nothing was sent. Check each sentence, then rerun with --send=${approval}`);
     process.exit(3);
   }
-  const key = process.env.ELEVENLABS_API_KEY;
-  if (!key) throw new Error("ELEVENLABS_API_KEY is not set");
+  const key = (await run("op", ["read", KEY]).catch((e) => {
+    throw new Error(`1Password did not give ${KEY}: ${e.stderr?.trim() || e.message}`);
+  })).stdout.trim();
   mkdirSync(join(audioDir, "cache"), { recursive: true });
   for (const c of unsent) {
     const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voice)}`, {

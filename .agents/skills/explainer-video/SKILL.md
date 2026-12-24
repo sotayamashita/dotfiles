@@ -51,7 +51,7 @@ Sent sentences are kept in `audio/cache/` beside the page, so later renders rese
 | `data-model` | ElevenLabs model id. Omit for the API default |
 | `data-rate` | Speed, where 1 is normal |
 
-The key is read from `ELEVENLABS_API_KEY`. When it is missing, ask the user to export it in their shell. For the user's own recording, put `audio/<scene number>.wav` beside the page; that scene is then not sent.
+The renderer reads the key from 1Password at the moment it sends, and 1Password asks the user to approve. Tell the user before you run `--send` that the prompt is coming; when they refuse it, stop and ask what to change. For the user's own recording, put `audio/<scene number>.wav` beside the page; that scene is then not sent.
 
 ## Check
 

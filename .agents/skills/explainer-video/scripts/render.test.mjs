@@ -2,7 +2,7 @@
 // Run: node render.test.mjs. Checks that --voice sends nothing until --send names the exact text. Never reaches ElevenLabs.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -10,7 +10,10 @@ const dir = mkdtempSync(join(tmpdir(), "explainer-test-"));
 const page = join(dir, "video.html");
 const write = (text) => writeFileSync(page, `<!doctype html><html lang="en"><body data-voice="test-voice"><section data-caption="${text}"></section>`);
 const render = (...flags) => spawnSync(process.execPath, [join(import.meta.dirname, "render.mjs"), page, "--voice", ...flags],
-  { encoding: "utf8", env: { ...process.env, ELEVENLABS_API_KEY: "" } });
+  { encoding: "utf8", env: { ...process.env, PATH: `${join(dir, "bin")}:${process.env.PATH}` } });
+// A stand-in `op` that refuses, so the test never reads the real key.
+mkdirSync(join(dir, "bin"));
+writeFileSync(join(dir, "bin", "op"), "#!/bin/sh\necho 'stub: authorization denied' >&2\nexit 1\n", { mode: 0o755 });
 const hash = (r) => r.stdout.match(/--send=(\w+)/)?.[1];
 
 try {
@@ -26,10 +29,10 @@ try {
   assert.equal(stale.status, 3, stale.stderr);
   assert.notEqual(hash(stale), hash(first));
 
-  // The right approval gets as far as the missing key, and still sends and saves nothing.
+  // The right approval gets as far as asking 1Password; when that is refused, nothing is sent or saved.
   const approved = render(`--send=${hash(stale)}`);
   assert.equal(approved.status, 1);
-  assert.match(approved.stderr, /ELEVENLABS_API_KEY is not set/);
+  assert.match(approved.stderr, /1Password did not give .*authorization denied/);
   assert.equal(existsSync(join(dir, "audio")), false);
   console.log("ok");
 } finally {
