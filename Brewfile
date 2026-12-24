@@ -69,7 +69,6 @@ brew "resvg"                    # SVG rendering
 brew "pi-coding-agent"
 brew "agent-browser"
 brew "dmtrkovalenko/fff/fff-mcp"
-cask "1password-cli"            # Gives the explainer-video renderer its ElevenLabs key
 
 
 # ------------------------------

@@ -34,24 +34,19 @@ Rules the templates follow:
 
 ## Narration
 
-Add `--voice`. Scene lengths then come from the voice. The voice is ElevenLabs, which stores every sentence it receives and may train on it, so the renderer holds the text until you have judged it:
+The voice is ElevenLabs, reached through its MCP server. ElevenLabs stores every sentence it receives and may train on it, so judge the text before any of it leaves:
 
-1. Run with `--voice`. It prints each sentence it would send, sends nothing, and ends with a `--send=<hash>`.
-2. Judge every printed sentence by where its facts come from.
+1. Run the renderer with `--voice`. It lists each sentence that has no clip yet, with the name to save its clip under. The renderer itself sends nothing.
+2. Judge every listed sentence by where its facts come from.
    - **Public** (a published page, an open-source repository): send.
    - **Private** (names, paths or design of a private repository, a person, a customer, an unreleased plan): rewrite the sentence in general words. If it then stops explaining, show the user the exact sentences and send on their yes.
    - **Secret** (a key, a token, a password, an internal host): cut it. A secret is never sent.
-3. Rerun with the printed `--send=<hash>`. An edited sentence changes the hash, so judge the new list from step 1.
+3. For each sentence that passed, call the ElevenLabs server's text-to-speech tool with exactly the listed text and one voice for the whole video. Download the link it returns to `audio/<listed name>.<the download's extension>` beside the page.
+4. Run with `--voice` again. Scene lengths now come from the clips. A sentence edited after this is listed again; return to step 2 for it.
 
-Sent sentences are kept in `audio/cache/` beside the page, so later renders resend only what changed.
+A clip belongs to its sentence, so unchanged sentences are never sent twice. To change the voice, delete `audio/` and start from step 1.
 
-| On `<body>` | Effect |
-|---|---|
-| `data-voice` | ElevenLabs voice id. Required; ask the user for theirs |
-| `data-model` | ElevenLabs model id. Omit for the API default |
-| `data-rate` | Speed, where 1 is normal |
-
-The renderer reads the key from 1Password at the moment it sends, and 1Password asks the user to approve. Tell the user before you run `--send` that the prompt is coming; when they refuse it, stop and ask what to change. For the user's own recording, put `audio/<scene number>.wav` beside the page; that scene is then not sent.
+When no ElevenLabs tool is available, ask the user to add `https://api.elevenlabs.io/v1/mcp` to Claude as a custom connector and sign in there themselves.
 
 ## Check
 
