@@ -20,7 +20,7 @@ One narration sentence per scene, in this order:
 2. **Promise.** The input beside the final output, before any stage. The viewer now knows where the example is going.
 3. **Stages**, in the order they run. Each sentence says what the stage changes in the example. A stage that changes nothing visible shares the sentence of the stage beside it.
 
-Keep each sentence short enough to say in about two seconds, and put the word the picture reacts to where the change should happen. Name a stage the way the code names it, so the viewer can search for it.
+Keep each sentence to one breath, about 25 Japanese characters, which the voice says in three to four seconds. Put the word the picture reacts to where the change should happen. Name a stage the way the code names it, so the viewer can search for it.
 
 Done when the scene order matches the order the code calls the stages, and every sentence points to a line of code.
 

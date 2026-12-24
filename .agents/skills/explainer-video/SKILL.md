@@ -41,12 +41,13 @@ The voice is ElevenLabs, reached through its MCP server. ElevenLabs stores every
    - **Public** (a published page, an open-source repository): send.
    - **Private** (names, paths or design of a private repository, a person, a customer, an unreleased plan): rewrite the sentence in general words. If it then stops explaining, show the user the exact sentences and send on their yes.
    - **Secret** (a key, a token, a password, an internal host): cut it. A secret is never sent.
-3. For each sentence that passed, call the ElevenLabs server's text-to-speech tool with exactly the listed text and one voice for the whole video. Download the link it returns to `audio/<listed name>.<the download's extension>` beside the page.
+3. For each sentence that passed, call `creative_generate_speech` with the listed text as `prompt`, `model_id` `eleven_v4`, `generations_count` 1 and the voice. Pass the first call's `flow_id` to the rest. Then read the clips' links with `creative_get_generations`, four ids a call, and download each `preview_url` to `audio/<listed name>.mp3` beside the page.
+   The voice is `gI1IZrq6XIXhWc3xZ4zn` unless the user names another. Each call spends the user's credits, so send a sentence once.
 4. Run with `--voice` again. Scene lengths now come from the clips. A sentence edited after this is listed again; return to step 2 for it.
 
 A clip belongs to its sentence, so unchanged sentences are never sent twice. To change the voice, delete `audio/` and start from step 1.
 
-When no ElevenLabs tool is available, ask the user to add `https://api.elevenlabs.io/v1/mcp` to Claude as a custom connector and sign in there themselves.
+When no ElevenLabs tool is available, ask the user to install the ElevenLabs plugin and sign in to its MCP server themselves.
 
 ## Check
 
