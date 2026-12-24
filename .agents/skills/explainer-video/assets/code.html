@@ -35,6 +35,8 @@
   /* Motion: starts when the data-at word is spoken; --d adds a stagger. */
   .in { animation: in .3s ease-out calc(var(--at, 0s) + var(--d, 0s)) both; }
   @keyframes in { from { opacity: 0; transform: translateY(14px); } }
+  .out { animation: out .25s ease-in var(--at, 0s) both; }
+  @keyframes out { to { opacity: 0; } }
 </style>
 <body>
 
@@ -53,9 +55,13 @@
 6.0秒  180コマ</pre></div>
 </section>
 
-<!-- 3. Stages: the same example, changed in place -->
+<!-- 3. Stages: each scene opens on what the last one left (.out), and the stage replaces it (.in) -->
 <section style="--bg:var(--rows)" data-caption="まずページを開き、場面ごとの文を取り出します。">
-  <pre data-at="文" class="in">1  AIに調査を頼みます。
+  <pre data-at="場面ごと" class="out">&lt;section
+  data-caption="AIに調査を頼みます。"&gt;
+&lt;section
+  data-caption="プログラムが表にまとめます。"&gt;</pre>
+  <pre data-at="場面ごと" class="in" style="--d:.25s">1  AIに調査を頼みます。
 2  プログラムが表にまとめます。</pre>
   <div class="label"><b>読む</b><code>scripts/render.mjs  scenes</code><span>場面の文を取り出す</span></div>
   <div class="bar"><i class="now">読む</i><i>時間を決める</i><i>撮る</i><i>つなぐ</i></div>
@@ -69,15 +75,20 @@
 </section>
 
 <section style="--bg:var(--frames)" data-caption="1秒を30コマに分け、1コマずつ撮ります。" data-say="一秒を三十コマに分け、一コマずつ撮ります。">
-  <pre>0.0秒  <mark data-at="1コマずつ" class="in">00000.jpg</mark>
-2.8秒  <mark data-at="1コマずつ" class="in" style="--d:.15s">00084.jpg</mark>
-6.0秒  <mark data-at="1コマずつ" class="in" style="--d:.3s">00179.jpg</mark> まで</pre>
+  <pre data-at="30コマ" class="out">1  AIに調査を頼みます。　　　   <mark>0.0秒</mark> <mark>+2.8秒</mark>
+2  プログラムが表にまとめます。  <mark>2.8秒</mark> <mark>+3.2秒</mark></pre>
+  <pre data-at="30コマ" class="in" style="--d:.25s">0.0秒  <mark>00000.jpg</mark>
+2.8秒  <mark>00084.jpg</mark>
+6.0秒  <mark>00179.jpg</mark> まで</pre>
   <div class="label"><b>撮る</b><code>scripts/render.mjs  seek</code><span>その時刻の絵を撮る</span></div>
   <div class="bar"><i class="done">読む</i><i class="done">時間を決める</i><i class="now">撮る</i><i>つなぐ</i></div>
 </section>
 
 <section style="--bg:var(--result);color:#fff" data-caption="最後にffmpegがコマをつなぎ、動画にします。" data-say="最後にエフエフエムペグがコマをつなぎ、動画にします。">
-  <pre data-at="動画" class="in">video.mp4
+  <pre data-at="つなぎ" class="out">0.0秒  <mark>00000.jpg</mark>
+2.8秒  <mark>00084.jpg</mark>
+6.0秒  <mark>00179.jpg</mark> まで</pre>
+  <pre data-at="つなぎ" class="in" style="--d:.25s">video.mp4
 6.0秒  180コマ</pre>
   <div class="label"><b>つなぐ</b><code>scripts/render.mjs  ffmpeg</code><span>コマを1本にする</span></div>
   <div class="bar"><i class="done">読む</i><i class="done">時間を決める</i><i class="done">撮る</i><i class="now">つなぐ</i></div>

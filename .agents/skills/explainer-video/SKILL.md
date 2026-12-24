@@ -63,7 +63,7 @@ ffmpeg -y -i video.mp4 -vf "fps=2,scale=480:-1,tile=10x15" -frames:v 1 motion.pn
 
 1. **Stills.** Fix every `FIX` line, then broken line wraps, empty or crowded frames, and pictures that do not carry their sentence.
 2. **First reader.** Give a fresh subagent only `stills.png`, the captions as text, and the first-read brief from the Draft section of the `editor` skill. Leave out questions about the content: they tell the reader what to look for and hide the sentences that trip a real viewer. The brief always yields stumbles, so sort them: fix what the reader still had wrong at the end, and what an earlier reader also quoted; leave the rest. After a fix, ask a new reader. Stop when the reader passes as the job file defines and nothing is left to fix, or after three readers, and report what remains.
-3. **Motion.** Render the MP4 and look at `motion.png`, one frame every half second: each object arrives with its word, in order, in place.
+3. **Motion.** Render the MP4, with `--voice` when the video is narrated, and look at `motion.png`, one frame every half second: each object arrives with its word, in order, in place.
 
 With narration, transcribe the MP4's audio if a speech-to-text tool is available: a word it mishears is one a listener may mishear, so respell or replace it. Name the voice used, list the sentences sent to ElevenLabs, and say that you could not judge by ear how natural it sounds.
 
